@@ -1,0 +1,181 @@
+================================================================================
+HISTÓRICO DE CONVERSA — Claude Code
+Projeto: Assistente de IA Generativa (NovaTech)
+Exercício: 1.1 — Análise de Viabilidade Técnica
+Arquivo gerado: exercicios/1-1/1-1-analise-fontes-rag.md
+Data: Junho/2026
+================================================================================
+
+
+--------------------------------------------------------------------------------
+TURNO 1
+--------------------------------------------------------------------------------
+
+USUÁRIO:
+Com base nos cenários na pasta pratica, crie na pasta 1-1 para cada tipo de
+fonte (PDFs com tabelas, PDFs escaneados, wiki com links, planilhas com
+fórmulas): qual o desafio para o pipeline de RAG, como isso afeta a qualidade
+das respostas, e uma estratégia de tratamento.
+
+ASSISTENTE:
+Leu os arquivos da pasta pratica (anexo-a, anexo-b, SLA-2024, FAQ, POLs, PROCs)
+e o exercício 1.1 para entender o contexto completo. Criou o arquivo
+exercicios/1-1/1-1-analise-fontes-rag.md com:
+
+Estrutura do documento gerado:
+  - Mapa das fontes da NovaTech (tabela com volume e exemplos reais)
+  - Seção 1: PDFs com tabelas complexas
+  - Seção 2: PDFs escaneados (OCR)
+  - Seção 3: Wiki com links internos (Confluence)
+  - Seção 4: Planilhas com fórmulas (Excel)
+  - Resumo comparativo por tipo de fonte
+
+Para cada seção, cobrindo:
+  * O desafio técnico (com exemplos concretos dos docs da NovaTech)
+  * Impacto na qualidade das respostas
+  * Estratégia de tratamento (passo a passo)
+
+Exemplos de desafios mapeados:
+  - PDF com tabela: extração serializa SLA-2024 destruindo relação Gold→2h
+  - OCR: "7 dias úteis" pode virar "1 dias úteis" silenciosamente
+  - Wiki: macros Confluence exportam como {status:colour=Red|title=Em revisão}
+  - Planilhas: =B_BASE*1.3*1.0 → apenas "850" sem contexto de fórmula
+
+
+--------------------------------------------------------------------------------
+TURNO 2
+--------------------------------------------------------------------------------
+
+USUÁRIO:
+Acrescentar os seguintes pontos:
+- Estimativa do tamanho aproximado da base em tokens (~800 PDFs × 10 páginas,
+  ~400 páginas wiki × 1.500 palavras, ~50 planilhas). Regra: ~0,75 palavras
+  por token.
+- Análise de orçamento de contexto: GPT-4o tem 128K tokens, system prompt
+  consome ~2K — quantos chunks de ~500 tokens cabem por query? Como isso
+  afeta chunking e retrieval?
+- Recomendação de estratégia de chunking justificada pelo tipo de pergunta
+  e pelo conceito de lost in the middle.
+
+ASSISTENTE:
+Adicionou três novas seções ao documento:
+
+SEÇÃO 5 — Estimativa de tokens:
+  PDFs:       800 × 10 págs × 250 palavras ÷ 0,75 = ~2,67M tokens
+  Wiki:       400 × 1.500 palavras ÷ 0,75         = ~800K tokens
+  Planilhas:  50 × 500 palavras ÷ 0,75             = ~33K tokens
+  TOTAL:      ~3,5 milhões de tokens (27× a janela do GPT-4o)
+
+SEÇÃO 6 — Orçamento de contexto:
+  - Janela GPT-4o: 128K tokens
+  - Consumo fixo (system prompt + query): ~2.100 tokens
+  - Disponível para chunks: ~125.900 tokens → 242–251 chunks cabem
+  - MAS: espaço ≠ atenção. Dois fenômenos impedem usar tudo:
+    * Lost in the Middle: atenção concentrada no início e fim do contexto
+    * Diluição semântica: chunks irrelevantes contaminam a resposta
+  - Orçamento recomendado: 3–5 chunks × 500 tokens = ~6% da janela
+  - Diagrama ASCII da distribuição de atenção ao longo do contexto
+
+SEÇÃO 7 — Estratégia de chunking:
+  - Dois perfis de perguntas: pontual (80%) e multi-domínio (20%)
+  - Tamanho recomendado: 400–600 tokens por chunk (justificado)
+  - Tabela com estratégia por tipo de conteúdo (POL/PROC, SLA, FAQ etc.)
+  - Posicionamento: chunk crítico no início + pergunta no final
+  - Regras de retrieval: sem chunks contraditórios simultâneos, máx. 5 chunks,
+    metadado de fonte e data em cada chunk
+
+
+--------------------------------------------------------------------------------
+TURNO 3
+--------------------------------------------------------------------------------
+
+USUÁRIO:
+Revise a análise, identifique pontos fracos, estimativas otimistas demais ou
+riscos não considerados. Incorpore o feedback.
+
+ASSISTENTE:
+Realizou revisão crítica completa e identificou 8 problemas. Para cada um,
+descreveu o problema e incorporou a correção diretamente no documento:
+
+PROBLEMA 1 — Contradição interna de chunking:
+  Problema: o documento recomendava "1 chunk por linha de tabela" (gera ~30–50
+  tokens) mas o range recomendado era 400–600 tokens — ordens de grandeza
+  incompatíveis.
+  Correção: estratégia reescrita para "chunk por grupo de linhas relacionadas
+  com cabeçalho + contexto adjacente", alvo de 150–300 tokens para tabelas
+  (subconjunto justificado da faixa geral).
+
+PROBLEMA 2 — Estratégia de links Confluence cria chunks gigantes:
+  Problema: a recomendação de "incluir o conteúdo das páginas vinculadas"
+  poderia gerar chunks de 5.000–10.000 tokens se uma página tiver 10 links.
+  Correção: reescrito para multi-hop retrieval — cada página indexada
+  independentemente; chunk de origem recebe resumo de uma frase do link,
+  não o conteúdo completo.
+
+PROBLEMA 3 — Estimativa de planilhas sem fundamento:
+  Problema: 500 palavras/planilha apresentada como fato, sem reconhecer a
+  alta incerteza (planilhas de frete podem ter 200 ou 5.000 palavras úteis).
+  Correção: substituída por intervalo 200–2.000 palavras, nota de alta
+  incerteza, recomendação de amostrar 5–10 planilhas reais antes de refinar.
+
+PROBLEMA 4 — Estimativa de PDFs otimista:
+  Problema: 250 palavras/página ignora que PDFs técnicos de logística com
+  tabelas complexas, fluxogramas e imagens têm 120–180 palavras reais.
+  Correção: adicionada margem de erro explícita — range de 1,3M–2,7M tokens
+  para PDFs; recomendação de usar o teto para dimensionamento de infra.
+
+PROBLEMA 5 — Histórico da conversa tratado só como custo:
+  Problema: recomendação de truncar histórico a 2.000 tokens pode apagar
+  contexto crítico da sessão (ex: "cliente é Gold, carga 800kg" informado
+  no início).
+  Correção: nova nota com estratégia de compressão semântica do histórico —
+  resumir mensagens antigas em bloco de ~200 tokens em vez de descartar.
+
+PROBLEMA 6 — Proporção 80/20 não fundamentada:
+  Problema: 80% pontual / 20% multi-domínio sem base empírica. Em logística,
+  perguntas naturalmente combinam cliente + carga + região + prazo.
+  Correção: revisada para 60% / 40%, com justificativa baseada no perfil
+  de chamados da NovaTech.
+
+PROBLEMA 7 — Overlap entre chunks ausente:
+  Problema: chunks adjacentes sem overlap podem cortar uma regra na fronteira.
+  "exceto para as categorias listadas na seção 3.2" pode ficar em um chunk
+  sem que a seção 3.2 esteja no mesmo chunk.
+  Correção: nova regra de retrieval — 50–100 tokens de overlap entre chunks
+  adjacentes, com exemplo concreto da POL-001.
+
+PROBLEMA 8 — "Nenhum desafio é bloqueante" + reindexação omitida para PDFs/wiki:
+  Problema: afirmação otimista — PROC-042 v1 vs v2 PODE ser bloqueante se a
+  NovaTech não resolver antes do go-live. Além disso, reindexação automática
+  foi mencionada só para planilhas; PDFs e wiki ficaram sem estratégia de
+  atualização pós go-live.
+  Correção: afirmação revisada com alerta explícito sobre bloqueante potencial;
+  nova tabela de estratégia de reindexação para todas as fontes (webhooks
+  SharePoint para PDFs e planilhas; polling API Confluence para wiki).
+
+
+--------------------------------------------------------------------------------
+DOCUMENTO FINAL GERADO
+--------------------------------------------------------------------------------
+
+Caminho: c:\DB1\IA\dgs-ai-first\exercicios\1-1\1-1-analise-fontes-rag.md
+
+Estrutura final do documento:
+  # Análise de Fontes — Desafios para o Pipeline de RAG (NovaTech)
+  ## Mapa das fontes da NovaTech
+  ## 1. PDFs com Tabelas Complexas
+  ## 2. PDFs Escaneados (OCR necessário)
+  ## 3. Wiki com Links Internos (Confluence)
+  ## 4. Planilhas com Fórmulas (Excel)
+  ## Resumo Comparativo — Impacto por Tipo de Fonte
+  ## 5. Estimativa do tamanho da base em tokens
+  ## 6. Análise de orçamento de contexto
+  ## 7. Estratégia de chunking recomendada
+  ## Implicação para o cronograma do projeto
+      (inclui: risco de deriva documental + tabela de reindexação por fonte)
+  ## Considerações Finais
+      (inclui: revisões de afirmações otimistas + % de PDFs escaneados)
+
+================================================================================
+FIM DO HISTÓRICO
+================================================================================

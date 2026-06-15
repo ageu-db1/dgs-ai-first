@@ -1,0 +1,648 @@
+
+c:\DB1\IA\dgs-ai-first\exercicios\1-1\1-1-analise-riscos.md
+@pratica/anexo-a-documentacao-simulada-novatech.md  @pratica/anexo-b-chunks-referencia-rag.md 
+ @exercicios/cenario.md  
+
+preencher o documento selecionado com 1-2 páginas contendo uma avaliação dos riscos do projeto relacionados às características da IA generativa. o contexto estão anexados e me ajude a identificar riscos. Considere ao menos: o risco de alucinação (o assistente inventar procedimentos que não existem), o impacto de documentação contraditória nas respostas, a dependência da qualidade dos documentos-fonte, a expectativa da diretoria versus o que a tecnologia realmente entrega hoje, e o risco de degradação de qualidade quando o contexto do modelo fica muito grande (context rot).
+
+a documentação deverá estar no formato md (mackdown), utlizando emojes correscontentes e tópicos bem organozados, afim de facilitar o entendimento, usar uma linguagem que diretores **NÃO TÉCNICOS** também consigam entender perfeitamente
+Vou ler o arquivo aberto antes de escrever.
+
+Read c:\DB1\IA\dgs-ai-first\exercicios\1-1\1-1-analise-riscos.md
+Write c:\DB1\IA\dgs-ai-first\exercicios\1-1\1-1-analise-riscos.md
+175 lines
+# 🔍 Análise de Riscos — Assistente de IA Generativa (NovaTech)
+
+**Projeto:** Assistente de Atendimento com IA Generativa  
+**Cliente:** NovaTech  
+**Responsável:** DB1  
+**Data:** Junho/2026  
+
+---
+
+## 📋 Sobre este documento
+
+Este documento identifica os principais riscos associados ao uso de **Inteligência Artificial Generativa** no projeto de assistente de atendimento da NovaTech. Os riscos aqui descritos são inerentes à tecnologia e precisam ser compreendidos, mitigados e monitorados ao longo de todo o ciclo de vida do produto.
+
+> 💡 **Para o leitor não técnico:** IA Generativa é um tipo de sistema de computador capaz de ler documentos e responder perguntas em linguagem natural — como se fosse um atendente que leu todos os manuais da empresa. Porém, ao contrário de um sistema tradicional que apenas consulta um banco de dados, a IA *interpreta* e *gera* respostas, o que traz comportamentos que precisam ser gerenciados com atenção.
+
+---
+
+## ⚠️ Riscos Identificados
+
+---
+
+### 🧠 Risco 1 — Alucinação: o assistente pode inventar respostas
+
+**Nível de severidade:** 🔴 Alto  
+**Probabilidade:** 🟠 Média
+
+#### O que é?
+IA Generativa pode, em determinadas situações, produzir respostas que *soam verdadeiras mas são falsas*. O sistema não "sabe que não sabe" — em vez de dizer "não encontrei essa informação", ele pode criar uma resposta plausível do zero.
+
+#### No contexto da NovaTech
+- Se um atendente perguntar sobre **frete para cargas abaixo de 500kg**, não há nenhum documento na base que cubra esse caso. O assistente pode inventar valores ou regras inexistentes.
+- Se perguntado sobre um **tier "Platinum"** (que não existe), pode fabricar SLAs para esse tier em vez de informar que ele não existe.
+- Procedimentos informais mencionados apenas no FAQ (como envio de carga perigosa com frete expresso) podem ser apresentados como políticas oficiais quando não são.
+
+#### Impacto no negócio
+Um atendente pode repassar informação errada ao cliente, gerar expectativa incorreta, ou pior: orientar incorretamente sobre **cargas perigosas**, gerando risco regulatório e de segurança.
+
+#### Mitigação recomendada
+- ✅ O sistema deve sempre indicar a **fonte do documento** na resposta (ex: "conforme POL-001, seção 3.1").
+- ✅ Quando a informação não for encontrada na base, o assistente deve responder explicitamente: *"Não encontrei documentação sobre esse assunto. Recomendo consultar o responsável pela área."*
+- ✅ Diferenciar visivelmente respostas baseadas em documentos formais das baseadas em fontes informais (como o FAQ).
+
+---
+
+### 📄 Risco 2 — Documentação contraditória gera respostas inconsistentes
+
+**Nível de severidade:** 🔴 Alto  
+**Probabilidade:** 🔴 Alta (já identificada na documentação atual)
+
+#### O que é?
+Quando existem dois documentos com regras diferentes sobre o mesmo assunto, o assistente pode combinar informações das duas versões na mesma resposta — gerando uma resposta internamente incoerente, ou alternando entre os dois valores dependendo de como a pergunta é feita.
+
+#### No contexto da NovaTech
+A base de documentos já possui contradições confirmadas:
+
+| Tema | PROC-042 v1 (mar/2023) | PROC-042 v2 (nov/2023) | Impacto |
+|------|------------------------|------------------------|---------|
+| Multiplicador Sul | 1,2 | 1,3 | Diferença de ~8% no frete |
+| Fator de peso (1.001–3.000kg) | 1,2 | 1,15 | Diferença de ~4% no frete |
+| Prazo adicional frete especial | +2 dias úteis | +3 dias úteis | Expectativa errada de prazo |
+
+Nenhuma das duas versões está marcada como obsoleta no SharePoint — ambas coexistem.
+
+#### Impacto no negócio
+- Dois atendentes podem dar respostas diferentes para o mesmo cliente sobre o mesmo frete.
+- O cliente pode receber um valor calculado incorretamente.
+- A confiança no assistente cai rapidamente quando atendentes percebem inconsistências.
+
+#### Mitigação recomendada
+- ✅ Antes do go-live, a NovaTech deve realizar uma **revisão e unificação da documentação** — definindo qual versão é a vigente e arquivando as obsoletas.
+- ✅ O assistente deve **alertar o atendente** quando detectar que o tema possui múltiplas fontes com informações divergentes.
+- ✅ Estabelecer um **processo de governança documental**: toda atualização de documento deve incluir a marcação explícita da versão anterior como obsoleta.
+
+---
+
+### 📁 Risco 3 — Qualidade das respostas depende diretamente da qualidade dos documentos-fonte
+
+**Nível de severidade:** 🟠 Médio  
+**Probabilidade:** 🔴 Alta
+
+#### O que é?
+O assistente só consegue responder bem aquilo que está documentado de forma clara, atualizada e completa. Gaps na documentação — temas não cobertos, informações vagas, ou documentos apenas no conhecimento tácito da equipe — resultam diretamente em respostas incompletas ou ausentes.
+
+#### No contexto da NovaTech
+Foram identificados gaps relevantes na base atual:
+
+- 🕳️ **Frete padrão (< 500kg):** Não há nenhum documento cobrindo esse caso, que representa potencialmente grande volume de consultas.
+- 🕳️ **Carga danificada em trânsito:** O processo existe apenas no FAQ informal — sem procedimento formal (POL ou PROC).
+- 🕳️ **Seguro de carga:** Mencionado apenas no FAQ, sem documento normativo.
+- 🕳️ **Processo da Gestão de Riscos para cargas perigosas:** A política remete ao ramal 4500, mas não há procedimento documentado do que acontece depois.
+
+Além disso, a NovaTech atualiza documentação mensalmente, por 3 áreas diferentes, sem processo unificado de revisão — o que significa que a base pode ficar desatualizada rapidamente após o go-live.
+
+#### Impacto no negócio
+O assistente passa a ser tão bom quanto a documentação que o alimenta. Se a documentação não for tratada como um ativo crítico do projeto, o investimento em IA retorna resultados abaixo do esperado.
+
+#### Mitigação recomendada
+- ✅ Mapear os **temas mais consultados** pelo atendimento e garantir que existam documentos formais cobrindo 100% deles antes do go-live.
+- ✅ Definir um **responsável por cada domínio documental** (Operações, Comercial, Compliance) com SLA de atualização.
+- ✅ Implementar um processo de **ingestão contínua**: quando um documento é atualizado no SharePoint, ele deve ser automaticamente reprocessado na base do assistente.
+
+---
+
+### 🎯 Risco 4 — Lacuna entre a expectativa da diretoria e o que a tecnologia entrega hoje
+
+**Nível de severidade:** 🟠 Médio  
+**Probabilidade:** 🟠 Média
+
+#### O que é?
+A diretoria da NovaTech tem como meta reduzir o tempo médio de busca de **12 para menos de 2 minutos por chamado**. Essa meta é ambiciosa e atingível — mas apenas se o assistente for entendido como uma **ferramenta de apoio à decisão**, não como um sistema que substitui totalmente o julgamento humano.
+
+#### Expectativas que precisam ser calibradas
+
+| Expectativa comum | Realidade da IA Generativa hoje |
+|-------------------|--------------------------------|
+| "O assistente sempre dá a resposta certa" | O assistente dá a melhor resposta com base nos documentos disponíveis — pode errar quando a documentação é ambígua, incompleta ou contraditória |
+| "Basta ligar os documentos e funciona" | Documentação precisa ser revisada, estruturada e governada para que o assistente entregue qualidade |
+| "O assistente vai substituir atendentes" | O assistente acelera o trabalho do atendente, mas o julgamento humano permanece necessário em casos complexos |
+| "A qualidade vai ser estável ao longo do tempo" | Sem manutenção ativa da base documental, a qualidade degrada conforme a documentação envelhece |
+
+#### Impacto no negócio
+Expectativas não calibradas geram frustração e descrédito no produto — mesmo quando ele está funcionando dentro das suas capacidades reais.
+
+#### Mitigação recomendada
+- ✅ Apresentar à diretoria um **painel de confiança por domínio**: quais áreas têm documentação suficiente e quais ainda têm gaps.
+- ✅ Estabelecer critérios claros de sucesso além do tempo médio (ex: taxa de respostas embasadas em documentos formais, taxa de escalações para humano).
+- ✅ Comunicar que o projeto tem **fases de maturidade**: o assistente entrega valor crescente à medida que a documentação é enriquecida.
+
+---
+
+### 🌊 Risco 5 — Context Rot: degradação de qualidade quando o contexto fica grande demais
+
+**Nível de severidade:** 🟠 Médio  
+**Probabilidade:** 🟡 Baixa a Médio (aumenta conforme o volume documental cresce)
+
+#### O que é?
+Modelos de IA Generativa processam informação dentro de uma "janela de leitura" — uma quantidade máxima de texto que conseguem considerar de uma vez. Quando muitos documentos são incluídos na mesma consulta, ou quando conversas se tornam longas, a IA começa a "perder o fio" das informações apresentadas no início, priorizando o que está mais recente na janela. Esse fenômeno é chamado de **context rot** (deterioração do contexto).
+
+> 💡 **Analogia para o leitor não técnico:** É como pedir a um funcionário que leia 50 documentos ao mesmo tempo e depois responda uma pergunta. Ele provavelmente vai lembrar bem dos últimos que leu, mas pode misturar ou esquecer detalhes dos primeiros.
+
+#### No contexto da NovaTech
+- A base documental atual já tem contradições entre versões. Se ambas as versões do PROC-042 forem carregadas no mesmo contexto, a IA pode priorizar a mais recente — ou misturar as duas de forma imprevisível.
+- Em sessões longas de atendimento (múltiplas perguntas seguidas), o histórico da conversa compete com os documentos por espaço na janela do modelo.
+- Com ~800 documentos no SharePoint e ~400 páginas no Confluence, o crescimento da base pode levar a recuperações de contexto cada vez mais imprecisas.
+
+#### Impacto no negócio
+Respostas que eram corretas na fase de testes podem se tornar inconsistentes em produção, especialmente em consultas que envolvem múltiplos domínios (ex: devolução + frete especial + SLA do cliente ao mesmo tempo).
+
+#### Mitigação recomendada
+- ✅ O pipeline de RAG (sistema de busca semântica) deve ser configurado para recuperar apenas os **3 a 5 chunks mais relevantes** — não todos os documentos.
+- ✅ Versões obsoletas de documentos devem ser **removidas da base de busca**, não apenas do SharePoint.
+- ✅ Monitorar periodicamente a qualidade das respostas em consultas multi-domínio com um conjunto de perguntas de referência.
+
+---
+
+## 📊 Resumo dos Riscos
+
+| # | Risco | Severidade | Probabilidade | Ação prioritária |
+|---|-------|-----------|---------------|-----------------|
+| 1 | Alucinação | 🔴 Alto | 🟠 Média | Obrigar citação de fonte; resposta explícita quando sem cobertura |
+| 2 | Documentação contraditória | 🔴 Alto | 🔴 Alta | Revisão documental antes do go-live; alerta ao atendente |
+| 3 | Dependência da qualidade documental | 🟠 Médio | 🔴 Alta | Mapeamento de gaps; governança contínua |
+| 4 | Expectativa vs. realidade | 🟠 Médio | 🟠 Média | Calibração com a diretoria; critérios de sucesso realistas |
+| 5 | Context rot | 🟠 Médio | 🟡 Baixa/Média | Pipeline de RAG bem calibrado; remoção de versões obsoletas |
+
+---
+
+## ✅ Considerações Finais
+
+O projeto de assistente de IA da NovaTech tem potencial real de reduzir o tempo de consulta e padronizar as respostas do atendimento. Porém, **a qualidade do assistente é diretamente proporcional à qualidade da documentação que o alimenta**.
+
+Os riscos listados não são impeditivos — todos têm mitigações viáveis dentro do escopo do projeto. O ponto de atenção é que **parte das mitigações é de responsabilidade da NovaTech** (revisão e governança documental), não apenas da DB1 (implementação técnica). Alinhar essas responsabilidades claramente no contrato e no plano do projeto é essencial para o sucesso.
+
+> 📌 **Próximo passo recomendado:** Apresentar este documento à diretoria e ao time de Operações/Compliance/Comercial da NovaTech para validação e definição de responsáveis pelas mitigações prioritárias (riscos 2 e 3) antes do início do desenvolvimento.
+O linter de markdown detectou avisos de formatação — linhas de cabeçalho sem espaçamento correto e listas sem linha em branco ao redor. Vou corrigir tudo de uma vez.
+
+Write c:\DB1\IA\dgs-ai-first\exercicios\1-1\1-1-analise-riscos.md
+199 lines
+# 🔍 Análise de Riscos — Assistente de IA Generativa (NovaTech)
+
+**Projeto:** Assistente de Atendimento com IA Generativa
+**Cliente:** NovaTech
+**Responsável:** DB1
+**Data:** Junho/2026
+
+---
+
+## 📋 Sobre este documento
+
+Este documento identifica os principais riscos associados ao uso de **Inteligência Artificial Generativa** no projeto de assistente de atendimento da NovaTech. Os riscos aqui descritos são inerentes à tecnologia e precisam ser compreendidos, mitigados e monitorados ao longo de todo o ciclo de vida do produto.
+
+> 💡 **Para o leitor não técnico:** IA Generativa é um tipo de sistema de computador capaz de ler documentos e responder perguntas em linguagem natural — como se fosse um atendente que leu todos os manuais da empresa. Porém, ao contrário de um sistema tradicional que apenas consulta um banco de dados, a IA *interpreta* e *gera* respostas, o que traz comportamentos que precisam ser gerenciados com atenção.
+
+---
+
+## ⚠️ Riscos Identificados
+
+---
+
+### 🧠 Risco 1 — Alucinação: o assistente pode inventar respostas
+
+**Nível de severidade:** 🔴 Alto
+
+**Probabilidade:** 🟠 Média
+
+#### O que é?
+
+IA Generativa pode, em determinadas situações, produzir respostas que *soam verdadeiras mas são falsas*. O sistema não "sabe que não sabe" — em vez de dizer "não encontrei essa informação", ele pode criar uma resposta plausível do zero.
+
+#### No contexto da NovaTech
+
+- Se um atendente perguntar sobre **frete para cargas abaixo de 500kg**, não há nenhum documento na base que cubra esse caso. O assistente pode inventar valores ou regras inexistentes.
+- Se perguntado sobre um **tier "Platinum"** (que não existe), pode fabricar SLAs para esse tier em vez de informar que ele não existe.
+- Procedimentos informais mencionados apenas no FAQ (como envio de carga perigosa com frete expresso) podem ser apresentados como políticas oficiais quando não são.
+
+#### Impacto no negócio
+
+Um atendente pode repassar informação errada ao cliente, gerar expectativa incorreta, ou pior: orientar incorretamente sobre **cargas perigosas**, gerando risco regulatório e de segurança.
+
+#### Mitigação recomendada
+
+- ✅ O sistema deve sempre indicar a **fonte do documento** na resposta (ex: "conforme POL-001, seção 3.1").
+- ✅ Quando a informação não for encontrada na base, o assistente deve responder explicitamente: *"Não encontrei documentação sobre esse assunto. Recomendo consultar o responsável pela área."*
+- ✅ Diferenciar visivelmente respostas baseadas em documentos formais das baseadas em fontes informais (como o FAQ).
+
+---
+
+### 📄 Risco 2 — Documentação contraditória gera respostas inconsistentes
+
+**Nível de severidade:** 🔴 Alto
+
+**Probabilidade:** 🔴 Alta (já identificada na documentação atual)
+
+#### O que é?
+
+Quando existem dois documentos com regras diferentes sobre o mesmo assunto, o assistente pode combinar informações das duas versões na mesma resposta — gerando uma resposta internamente incoerente, ou alternando entre os dois valores dependendo de como a pergunta é feita.
+
+#### No contexto da NovaTech
+
+A base de documentos já possui contradições confirmadas:
+
+| Tema | PROC-042 v1 (mar/2023) | PROC-042 v2 (nov/2023) | Impacto |
+|------|------------------------|------------------------|---------|
+| Multiplicador Sul | 1,2 | 1,3 | Diferença de ~8% no frete |
+| Fator de peso (1.001–3.000kg) | 1,2 | 1,15 | Diferença de ~4% no frete |
+| Prazo adicional frete especial | +2 dias úteis | +3 dias úteis | Expectativa errada de prazo |
+
+Nenhuma das duas versões está marcada como obsoleta no SharePoint — ambas coexistem.
+
+#### Impacto no negócio
+
+- Dois atendentes podem dar respostas diferentes para o mesmo cliente sobre o mesmo frete.
+- O cliente pode receber um valor calculado incorretamente.
+- A confiança no assistente cai rapidamente quando atendentes percebem inconsistências.
+
+#### Mitigação recomendada
+
+- ✅ Antes do go-live, a NovaTech deve realizar uma **revisão e unificação da documentação** — definindo qual versão é a vigente e arquivando as obsoletas.
+- ✅ O assistente deve **alertar o atendente** quando detectar que o tema possui múltiplas fontes com informações divergentes.
+- ✅ Estabelecer um **processo de governança documental**: toda atualização de documento deve incluir a marcação explícita da versão anterior como obsoleta.
+
+---
+
+### 📁 Risco 3 — Qualidade das respostas depende diretamente da qualidade dos documentos-fonte
+
+**Nível de severidade:** 🟠 Médio
+
+**Probabilidade:** 🔴 Alta
+
+#### O que é?
+
+O assistente só consegue responder bem aquilo que está documentado de forma clara, atualizada e completa. Gaps na documentação — temas não cobertos, informações vagas, ou documentos apenas no conhecimento tácito da equipe — resultam diretamente em respostas incompletas ou ausentes.
+
+#### No contexto da NovaTech
+
+Foram identificados gaps relevantes na base atual:
+
+- 🕳️ **Frete padrão (< 500kg):** Não há nenhum documento cobrindo esse caso, que representa potencialmente grande volume de consultas.
+- 🕳️ **Carga danificada em trânsito:** O processo existe apenas no FAQ informal — sem procedimento formal (POL ou PROC).
+- 🕳️ **Seguro de carga:** Mencionado apenas no FAQ, sem documento normativo.
+- 🕳️ **Processo da Gestão de Riscos para cargas perigosas:** A política remete ao ramal 4500, mas não há procedimento documentado do que acontece depois.
+
+Além disso, a NovaTech atualiza documentação mensalmente, por 3 áreas diferentes, sem processo unificado de revisão — o que significa que a base pode ficar desatualizada rapidamente após o go-live.
+
+#### Impacto no negócio
+
+O assistente passa a ser tão bom quanto a documentação que o alimenta. Se a documentação não for tratada como um ativo crítico do projeto, o investimento em IA retorna resultados abaixo do esperado.
+
+#### Mitigação recomendada
+
+- ✅ Mapear os **temas mais consultados** pelo atendimento e garantir que existam documentos formais cobrindo 100% deles antes do go-live.
+- ✅ Definir um **responsável por cada domínio documental** (Operações, Comercial, Compliance) com SLA de atualização.
+- ✅ Implementar um processo de **ingestão contínua**: quando um documento é atualizado no SharePoint, ele deve ser automaticamente reprocessado na base do assistente.
+
+---
+
+### 🎯 Risco 4 — Lacuna entre a expectativa da diretoria e o que a tecnologia entrega hoje
+
+**Nível de severidade:** 🟠 Médio
+
+**Probabilidade:** 🟠 Média
+
+#### O que é?
+
+A diretoria da NovaTech tem como meta reduzir o tempo médio de busca de **12 para menos de 2 minutos por chamado**. Essa meta é ambiciosa e atingível — mas apenas se o assistente for entendido como uma **ferramenta de apoio à decisão**, não como um sistema que substitui totalmente o julgamento humano.
+
+#### Expectativas que precisam ser calibradas
+
+| Expectativa comum | Realidade da IA Generativa hoje |
+|-------------------|--------------------------------|
+| "O assistente sempre dá a resposta certa" | O assistente dá a melhor resposta com base nos documentos disponíveis — pode errar quando a documentação é ambígua, incompleta ou contraditória |
+| "Basta ligar os documentos e funciona" | Documentação precisa ser revisada, estruturada e governada para que o assistente entregue qualidade |
+| "O assistente vai substituir atendentes" | O assistente acelera o trabalho do atendente, mas o julgamento humano permanece necessário em casos complexos |
+| "A qualidade vai ser estável ao longo do tempo" | Sem manutenção ativa da base documental, a qualidade degrada conforme a documentação envelhece |
+
+#### Impacto no negócio
+
+Expectativas não calibradas geram frustração e descrédito no produto — mesmo quando ele está funcionando dentro das suas capacidades reais.
+
+#### Mitigação recomendada
+
+- ✅ Apresentar à diretoria um **painel de confiança por domínio**: quais áreas têm documentação suficiente e quais ainda têm gaps.
+- ✅ Estabelecer critérios claros de sucesso além do tempo médio (ex: taxa de respostas embasadas em documentos formais, taxa de escalações para humano).
+- ✅ Comunicar que o projeto tem **fases de maturidade**: o assistente entrega valor crescente à medida que a documentação é enriquecida.
+
+---
+
+### 🌊 Risco 5 — Context Rot: degradação de qualidade quando o contexto fica grande demais
+
+**Nível de severidade:** 🟠 Médio
+
+**Probabilidade:** 🟡 Baixa a Média (aumenta conforme o volume documental cresce)
+
+#### O que é?
+
+Modelos de IA Generativa processam informação dentro de uma "janela de leitura" — uma quantidade máxima de texto que conseguem considerar de uma vez. Quando muitos documentos são incluídos na mesma consulta, ou quando conversas se tornam longas, a IA começa a "perder o fio" das informações apresentadas no início, priorizando o que está mais recente na janela. Esse fenômeno é chamado de **context rot** (deterioração do contexto).
+
+> 💡 **Analogia para o leitor não técnico:** É como pedir a um funcionário que leia 50 documentos ao mesmo tempo e depois responda uma pergunta. Ele provavelmente vai lembrar bem dos últimos que leu, mas pode misturar ou esquecer detalhes dos primeiros.
+
+#### No contexto da NovaTech
+
+- A base documental atual já tem contradições entre versões. Se ambas as versões do PROC-042 forem carregadas no mesmo contexto, a IA pode priorizar a mais recente — ou misturar as duas de forma imprevisível.
+- Em sessões longas de atendimento (múltiplas perguntas seguidas), o histórico da conversa compete com os documentos por espaço na janela do modelo.
+- Com ~800 documentos no SharePoint e ~400 páginas no Confluence, o crescimento da base pode levar a recuperações de contexto cada vez mais imprecisas.
+
+#### Impacto no negócio
+
+Respostas que eram corretas na fase de testes podem se tornar inconsistentes em produção, especialmente em consultas que envolvem múltiplos domínios (ex: devolução + frete especial + SLA do cliente ao mesmo tempo).
+
+#### Mitigação recomendada
+
+- ✅ O pipeline de RAG (sistema de busca semântica) deve ser configurado para recuperar apenas os **3 a 5 trechos mais relevantes** — não todos os documentos.
+- ✅ Versões obsoletas de documentos devem ser **removidas da base de busca**, não apenas do SharePoint.
+- ✅ Monitorar periodicamente a qualidade das respostas em consultas multi-domínio com um conjunto de perguntas de referência.
+
+---
+
+## 📊 Resumo dos Riscos
+
+| # | Risco | Severidade | Probabilidade | Ação prioritária |
+|---|-------|-----------|---------------|-----------------|
+| 1 | Alucinação | 🔴 Alto | 🟠 Média | Obrigar citação de fonte; resposta explícita quando sem cobertura |
+| 2 | Documentação contraditória | 🔴 Alto | 🔴 Alta | Revisão documental antes do go-live; alerta ao atendente |
+| 3 | Dependência da qualidade documental | 🟠 Médio | 🔴 Alta | Mapeamento de gaps; governança contínua |
+| 4 | Expectativa vs. realidade | 🟠 Médio | 🟠 Média | Calibração com a diretoria; critérios de sucesso realistas |
+| 5 | Context rot | 🟠 Médio | 🟡 Baixa/Média | Pipeline de RAG bem calibrado; remoção de versões obsoletas |
+
+---
+
+## ✅ Considerações Finais
+
+O projeto de assistente de IA da NovaTech tem potencial real de reduzir o tempo de consulta e padronizar as respostas do atendimento. Porém, **a qualidade do assistente é diretamente proporcional à qualidade da documentação que o alimenta**.
+
+Os riscos listados não são impeditivos — todos têm mitigações viáveis dentro do escopo do projeto. O ponto de atenção é que **parte das mitigações é de responsabilidade da NovaTech** (revisão e governança documental), não apenas da DB1 (implementação técnica). Alinhar essas responsabilidades claramente no contrato e no plano do projeto é essencial para o sucesso.
+
+> 📌 **Próximo passo recomendado:** Apresentar este documento à diretoria e ao time de Operações/Compliance/Comercial da NovaTech para validação e definição de responsáveis pelas mitigações prioritárias (riscos 2 e 3) antes do início do desenvolvimento.
+Documento atualizado em 1-1-analise-riscos.md. Os avisos do linter eram de linhas em branco ausentes após subheadings e ao redor de listas — todos corrigidos.
+
+O documento cobre os 5 riscos solicitados, com linguagem acessível para diretores não técnicos, analogias onde necessário, tabelas comparativas para os pontos mais técnicos (contradições do PROC-042), e mitigações concretas ao final de cada risco.
+
+c:\DB1\IA\dgs-ai-first\exercicio-fase-1-entendimento.md
+Formule três perguntas que você faria ao Tech Lead antes de confirmar o cronograma de 3 meses
+Read c:\DB1\IA\dgs-ai-first\exercicio-fase-1-entendimento.md
+c:\DB1\IA\dgs-ai-first\exercicios\1-1\1-1-analise-riscos.md
+Formule três perguntas que você faria ao Tech Lead antes de confirmar o cronograma de 3 meses
+As três perguntas a seguir são formuladas pelo ponto de vista do Delivery Manager, com foco nos riscos que podem estourar o cronograma — e que dependem de decisões do Tech Lead sobre o pipeline de dados, não sobre o modelo de IA.
+
+❓ Pergunta 1 — Extração e ingestão dos documentos-fonte
+"Quanto tempo do cronograma está reservado exclusivamente para o pipeline de extração e ingestão — antes de qualquer linha de código do assistente? Considerando que ~15% da base são PDFs escaneados (OCR), que vários documentos têm tabelas complexas e que as planilhas do Comercial têm fórmulas interdependentes, o que acontece com a qualidade das respostas se a extração de texto dessas fontes ficar para a última semana?"
+
+Por que essa pergunta importa:
+A qualidade do RAG depende diretamente da qualidade do texto extraído. Um chunking feito sobre texto mal extraído (OCR errado, tabela virada em coluna única, fórmula perdida) produz respostas erradas mesmo com o melhor modelo do mercado. Se esse trabalho não tiver uma fatia explícita do cronograma — com tempo para validação — será a primeira coisa cortada quando o prazo apertar.
+
+❓ Pergunta 2 — Dependência de governança documental fora do nosso controle
+"O pipeline consegue funcionar com documentos contraditórios na base — como o PROC-042 v1 e v2 que coexistem sem hierarquia —, ou precisamos que a NovaTech resolva a contradição antes de indexarmos? Qual é o impacto no cronograma se a NovaTech não entregar a curadoria documental até a semana X do projeto?"
+
+Por que essa pergunta importa:
+Esse é um risco de dependência externa que o cronograma provavelmente não reflete. A decisão de qual versão prevalece não é técnica — é da Diretoria Comercial ou de Operações da NovaTech. Se o projeto avançar sem essa definição, o assistente vai entregar respostas inconsistentes em produção e o problema será atribuído à IA, não à documentação.
+
+❓ Pergunta 3 — Integração com o ecossistema Microsoft e aprovações de segurança
+"A integração com o Teams e o SharePoint já tem um responsável técnico do lado da NovaTech? Há previsão de revisão de segurança ou aprovação de TI corporativa para provisionar o Azure AI Search e dar acesso ao SharePoint? Qual é o caminho crítico caso essa aprovação demore mais do que o previsto?"
+
+Por que essa pergunta importa:
+Em ambientes corporativos Microsoft, provisionar serviços Azure e conectar ao SharePoint frequentemente exige aprovação do time de segurança e TI da empresa cliente — o que pode levar dias ou semanas. Se isso não estiver mapeado como dependência no cronograma, o go-live pode chegar com o assistente pronto mas sem acesso aos documentos reais.
+
+adicionar no documento selecionado
+Read c:\DB1\IA\dgs-ai-first\exercicios\1-1\1-1-analise-riscos.md (from line 186)
+Edit c:\DB1\IA\dgs-ai-first\exercicios\1-1\1-1-analise-riscos.md
+Added 33 lines
+As três perguntas foram adicionadas ao final do documento 1-1-analise-riscos.md, após as Considerações Finais, com uma seção própria e a nota de contexto explicando por que o foco está no pipeline de dados e não no modelo.
+
+analisar documento e adicionar ajustes, se necessários
+Read c:\DB1\IA\dgs-ai-first\exercicios\1-1\1-1-analise-riscos.md
+Analisando o documento contra os critérios de avaliação do exercício, identifiquei três ajustes necessários:
+
+Dimensão faltante — o exercício pede explicitamente "impacto no projeto (prazo, custo, qualidade)" para cada risco; o documento tem só severidade e probabilidade.
+Risk 5 incompleto — o critério de avaliação cita "orçamento de atenção" (attention budget) e "lost in the middle" como conceitos esperados; nenhum dos dois aparece no documento.
+Mitigação vaga — a mitigação #3 do Risco 5 ("monitorar periodicamente") é o tipo de mitigação que o critério diz explicitamente para evitar.
+Aplicando os três ajustes:
+
+Edit c:\DB1\IA\dgs-ai-first\exercicios\1-1\1-1-analise-riscos.md
+Added 2 lines
+Edit c:\DB1\IA\dgs-ai-first\exercicios\1-1\1-1-analise-riscos.md
+Added 2 lines
+Edit c:\DB1\IA\dgs-ai-first\exercicios\1-1\1-1-analise-riscos.md
+Added 2 lines
+Edit c:\DB1\IA\dgs-ai-first\exercicios\1-1\1-1-analise-riscos.md
+Added 2 lines
+Edit c:\DB1\IA\dgs-ai-first\exercicios\1-1\1-1-analise-riscos.md
+Added 5 lines
+Agora atualizo a tabela de resumo para incluir a coluna de impacto:
+
+Edit c:\DB1\IA\dgs-ai-first\exercicios\1-1\1-1-analise-riscos.md
+Modified
+Read c:\DB1\IA\dgs-ai-first\exercicios\1-1\1-1-analise-riscos.md (lines 194-199)
+Edit c:\DB1\IA\dgs-ai-first\exercicios\1-1\1-1-analise-riscos.md
+Modified
+O linter exige pelo menos um espaço ao redor dos traços em cada célula separadora. Vou reescrever a linha inteira com espaçamento correto.
+
+Edit c:\DB1\IA\dgs-ai-first\exercicios\1-1\1-1-analise-riscos.md
+Modified
+/insights
+Your shareable insights report is ready:
+file://C:\Users\ageu.machado.claude\usage-data\report-2026-06-14-134336.html
+
+Want to dig into any section or try one of the suggestions?
+
+c:\DB1\IA\dgs-ai-first\exercicios\1-1\1-1-analise-riscos.md
+exportar a conversa do chat e salvar na área de trabalho em formato .txt
+Bash
+IN
+echo "Verificando caminho da área de trabalho" && ls "C:\Users\ageu.machado\Desktop" > /dev/null 2>&1 && echo "OK"
+
+OUT
+/c/Users/ageu.machado/.bashrc: line 4: ng: command not found
+Verificando caminho da área de trabalho
+OK
+Write C:\Users\ageu.machado\Desktop\conversa-analise-riscos-novatech.txt
+Write failed
+================================================================================
+EXPORTAÇÃO DA CONVERSA — Claude Code
+Projeto: Assistente de IA Generativa (NovaTech)
+Data: 14/06/2026
+Arquivo gerado: exercicios/1-1/1-1-analise-riscos.md
+================================================================================
+
+
+--------------------------------------------------------------------------------
+TURNO 1
+--------------------------------------------------------------------------------
+
+USUÁRIO:
+Preencher o documento selecionado com 1-2 páginas contendo uma avaliação dos
+riscos do projeto relacionados às características da IA generativa. O contexto
+estão anexados. Considere ao menos:
+- o risco de alucinação (o assistente inventar procedimentos que não existem)
+- o impacto de documentação contraditória nas respostas
+- a dependência da qualidade dos documentos-fonte
+- a expectativa da diretoria versus o que a tecnologia realmente entrega hoje
+- o risco de degradação de qualidade quando o contexto do modelo fica muito
+  grande (context rot)
+
+A documentação deverá estar no formato md (markdown), utilizando emojis
+correspondentes e tópicos bem organizados, a fim de facilitar o entendimento,
+usar uma linguagem que diretores NÃO TÉCNICOS também consigam entender
+perfeitamente.
+
+ASSISTENTE:
+Leu o arquivo exercicios/1-1/1-1-analise-riscos.md (vazio) e criou o documento
+completo com:
+
+- Seção "Sobre este documento" com explicação acessível para não técnicos
+- 5 riscos identificados, cada um com:
+  * Nível de severidade e probabilidade
+  * Explicação em linguagem acessível
+  * Exemplos específicos do contexto da NovaTech
+  * Impacto no negócio
+  * Mitigações concretas e acionáveis
+
+Riscos cobertos:
+  1. Alucinação (🧠) — Severidade Alta / Probabilidade Média
+  2. Documentação contraditória (📄) — Severidade Alta / Probabilidade Alta
+  3. Dependência da qualidade documental (📁) — Severidade Média / Prob. Alta
+  4. Expectativa vs. realidade da diretoria (🎯) — Severidade Média / Prob. Média
+  5. Context Rot (🌊) — Severidade Média / Prob. Baixa a Média
+
+- Tabela resumo dos 5 riscos
+- Considerações finais com próximo passo recomendado
+
+
+--------------------------------------------------------------------------------
+TURNO 2
+--------------------------------------------------------------------------------
+
+USUÁRIO:
+Formule três perguntas que você faria ao Tech Lead antes de confirmar o
+cronograma de 3 meses.
+
+ASSISTENTE:
+Formulou três perguntas estratégicas com foco em riscos de prazo, com a premissa
+de que "a qualidade do RAG depende do pipeline de dados, não apenas do modelo":
+
+PERGUNTA 1 — Extração e ingestão dos documentos-fonte:
+"Quanto tempo do cronograma está reservado exclusivamente para o pipeline de
+extração e ingestão — antes de qualquer linha de código do assistente?
+Considerando que ~15% da base são PDFs escaneados (OCR necessário), que vários
+documentos têm tabelas complexas e que as planilhas do Comercial têm fórmulas
+interdependentes, o que acontece com a qualidade das respostas se a extração de
+texto dessas fontes ficar para a última semana?"
+
+Por que importa: Um chunking feito sobre texto mal extraído produz respostas
+erradas mesmo com o melhor modelo disponível.
+
+PERGUNTA 2 — Dependência de governança documental fora do nosso controle:
+"O pipeline consegue funcionar com documentos contraditórios na base — como o
+PROC-042 v1 e v2 que coexistem sem hierarquia —, ou precisamos que a NovaTech
+resolva a contradição antes de indexarmos? Qual é o impacto no cronograma se a
+NovaTech não entregar a curadoria documental até a semana X do projeto?"
+
+Por que importa: A decisão de qual versão prevalece não é técnica — é da
+Diretoria Comercial ou de Operações. Se não definida antes, o assistente
+entregará respostas inconsistentes em produção.
+
+PERGUNTA 3 — Integração com o ecossistema Microsoft e aprovações de segurança:
+"A integração com o Teams e o SharePoint já tem um responsável técnico do lado
+da NovaTech? Há previsão de revisão de segurança ou aprovação de TI corporativa
+para provisionar o Azure AI Search e dar acesso ao SharePoint? Qual é o caminho
+crítico caso essa aprovação demore mais do que o previsto?"
+
+Por que importa: Em ambientes corporativos Microsoft, provisionar serviços Azure
+e conectar ao SharePoint frequentemente exige aprovação que pode levar semanas.
+Se não mapeado como dependência, o go-live chega com o assistente pronto mas
+sem acesso aos documentos reais.
+
+
+--------------------------------------------------------------------------------
+TURNO 3
+--------------------------------------------------------------------------------
+
+USUÁRIO:
+Adicionar no documento selecionado [as três perguntas].
+
+ASSISTENTE:
+Adicionou as três perguntas ao final do documento exercicios/1-1/1-1-analise-
+riscos.md, após a seção "Considerações Finais", com seção própria e nota de
+contexto explicando a premissa de que o foco está no pipeline de dados.
+
+
+--------------------------------------------------------------------------------
+TURNO 4
+--------------------------------------------------------------------------------
+
+USUÁRIO:
+Analisar documento e adicionar ajustes, se necessários.
+
+ASSISTENTE:
+Analisou o documento contra os critérios de avaliação do Exercício 1.1
+(Delivery Manager) e identificou três gaps:
+
+GAP 1 — Dimensão faltante:
+O exercício pede "impacto no projeto (prazo, custo, qualidade)" para cada risco.
+O documento tinha apenas severidade e probabilidade.
+→ CORREÇÃO: Adicionada linha "Impacto no projeto" em cada um dos 5 riscos e
+  nova coluna na tabela de resumo.
+
+GAP 2 — Risco 5 incompleto:
+O critério de avaliação cita "orçamento de atenção" (attention budget) e
+"lost in the middle" como conceitos esperados. Nenhum aparecia no documento.
+→ CORREÇÃO: Risco 5 reescrito para incluir explicação de ambos os conceitos,
+  com analogia para não técnicos, e menção às ~1.250 fontes totais da NovaTech.
+
+GAP 3 — Mitigação vaga:
+A mitigação #3 do Risco 5 dizia "monitorar periodicamente a qualidade" —
+exatamente o tipo de mitigação que o critério diz para evitar.
+→ CORREÇÃO: Substituída por ação concreta: "Criar um conjunto fixo de 20 a 30
+  perguntas de referência e executá-las mensalmente, comparando automaticamente
+  com respostas esperadas".
+
+
+--------------------------------------------------------------------------------
+DOCUMENTO FINAL GERADO
+--------------------------------------------------------------------------------
+
+Caminho: c:\DB1\IA\dgs-ai-first\exercicios\1-1\1-1-analise-riscos.md
+
+Estrutura final do documento:
+  # Análise de Riscos — Assistente de IA Generativa (NovaTech)
+  ## Sobre este documento
+  ## Riscos Identificados
+     ### Risco 1 — Alucinação
+     ### Risco 2 — Documentação contraditória
+     ### Risco 3 — Dependência da qualidade documental
+     ### Risco 4 — Expectativa vs. realidade
+     ### Risco 5 — Context Rot / Lost in the middle
+  ## Resumo dos Riscos (tabela)
+  ## Considerações Finais
+  ## Perguntas ao Tech Lead antes de confirmar o cronograma de 3 meses
+     ### Pergunta 1 — Extração e ingestão dos documentos-fonte
+     ### Pergunta 2 — Dependência de governança documental
+     ### Pergunta 3 — Integração com ecossistema Microsoft
+
+================================================================================
+FIM DA EXPORTAÇÃO
+================================================================================
+exportar toda a conversa do chat claude code Avaliar riscos de IA generativa em projeto RAG e salvar na área de trabalho em formato .txt
+Não tenho acesso direto ao histórico completo da conversa como dado exportável — o Claude Code não possui uma função nativa de exportar o chat para arquivo. O que está disponível para mim é apenas o que está no meu contexto atual.
+
+Há duas alternativas:
+
+Exportar manualmente pelo app — no Claude Code desktop/web, use Ctrl+A para selecionar toda a conversa na interface e copie para um .txt manualmente.
+
+Eu escrevo um arquivo com a transcrição fiel do que está no meu contexto (todos os turnos desta sessão, com as mensagens reais do usuário e minhas respostas) — isso cobre toda a conversa desta sessão de trabalho.
+
+Qual prefere?
+

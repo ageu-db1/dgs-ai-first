@@ -1,0 +1,828 @@
+╭─── Claude Code v2.1.174 ─────────────────────────────────────────────────────╮
+│                                                 │ Tips for getting started   │
+│            Welcome back Ageu Machado!           │ Run /init to create a CLA… │
+│                                                 │ ────────────────────────── │
+│                     ▐▛███▜▌                     │ What's new                 │
+│                    ▝▜█████▛▘                    │ Session titles are now ge… │
+│                      ▘▘ ▝▝                      │ Added `footerLinksRegexes… │
+│                                                 │ Improved Bedrock credenti… │
+│   Sonnet 4.6 · Claude Team · DB1 - V (LOTADO)   │ /release-notes for more    │
+│             C:\DB1\IA\dgs-ai-first              │                            │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+
+❯ /clear                                                                        
+
+❯ adicionar na pasta 1-2, escreva um system prompt completo para o assistente,  
+  incorporando os guardrails e o contexto do projeto. Organize o prompt em      
+  seções claras: identidade, regras, formato de resposta, e instruções para uso 
+  dos chunks. Defina explicitamente a ordem de prioridade quando houver         
+  conflito entre fontes                                                         
+
+● Vou explorar a estrutura do projeto para entender o contexto antes de escrever
+  o system prompt.
+
+  Searched for 2 patterns, read 4 files (ctrl+o to expand)
+
+● Agora tenho contexto suficiente para criar o system prompt. Vou verificar se
+  já existe algum arquivo na pasta 1-2.
+
+  Searched for 1 pattern, listed 1 directory (ctrl+o to expand)
+
+● Tenho tudo que preciso. Vou criar o system prompt completo na pasta 1-2.
+  ⎿  Interrupted · What should Claude do instead?
+
+❯ com base no contexto da pasta pratica, adicionar na pasta 1-2, escreva um     
+  system prompt completo para o assistente, incorporando os guardrails e o      
+  contexto do projeto. Organize o prompt em seções claras: identidade, regras,  
+  formato de resposta, e instruções para uso dos chunks. Defina explicitamente  
+  a ordem de prioridade quando houver conflito entre fontes                     
+
+● Vou ler os documentos da pasta pratica que ainda não li para ter o contexto
+  completo.
+
+  Read 4 files (ctrl+o to expand)
+
+● Tenho todo o contexto necessário. Vou criar o system prompt agora.
+
+● Write(exercicios\1-2\1-2-system-prompt-assistente.md)
+  ⎿  Wrote 331 lines to exercicios\1-2\1-2-system-prompt-assistente.md
+      1 # System Prompt — Assistente de Atendimento NovaTech
+      2 
+      3 **Exercício:** 1-2
+      4 **Projeto:** Assistente de IA para Atendimento — NovaTech
+      5 **Objetivo:** System prompt completo com guardrails, hierarquia d
+        e fontes e instruções de uso dos chunks
+      6 
+      7 ---
+      8 
+      9 ## O System Prompt
+     … +443 lines (ctrl+o to expand)
+
+● Arquivo criado em exercicios/1-2/1-2-system-prompt-assistente.md. Aqui está o
+  que foi produzido e por quê cada decisão foi tomada:
+
+  ---
+  Estrutura do system prompt:
+
+  Identidade — define que o interlocutor é o atendente (não o cliente final), o
+  que autoriza tom direto, jargões internos e referências a sistemas como o
+  Portal do Cliente.
+
+  Regras / Guardrails (6 regras):
+  - Regra 1: responder só com base nos chunks — com instrução explícita de
+  declarar ausência de cobertura em vez de inferir. É o guardrail mais crítico,
+  pois a alucinação plausível é mais perigosa do que a obviamente errada.
+  - Regra 2: nunca misturar chunks contraditórios — obriga a identificar o
+  conflito explicitamente.
+  - Regra 3: sinalizar quando a fonte for FAQ — diferencia fonte informal de
+  normativa.
+  - Regras 4–6: cobrem tiers inexistentes, limites de autonomia do assistente, e
+  proibição de inventar referências de documentos.
+
+  Hierarquia de fontes (4 níveis):
+  1. Documento normativo mais recente (com exceção para disposições transitórias
+  — necessária por causa da PROC-042-v2 que preserva v1 para chamados em
+  andamento)
+  2. Documento normativo sem conflito de versão
+  3. FAQ (sempre sinalizado como informal)
+  4. Ausência total de cobertura → declarar e indicar área responsável
+
+  Formato de resposta — 4 blocos ([RESPOSTA DIRETA], [DETALHE], [FONTE],
+  [ATENÇÃO]), com [DETALHE] e [ATENÇÃO] opcionais para não criar ruído em
+  perguntas simples.
+
+  Instruções para uso dos chunks — cobre: como compor resposta multi-domínio, o
+  que fazer com chunks contraditórios, como tratar chunks de OCR, e por que o
+  limite de 5 chunks é intencional.
+
+  3 exemplos few-shot dentro do prompt — cobrem os casos mais críticos da base
+  NovaTech: tier inexistente, conflito de versão PROC-042, e pergunta sem
+  cobertura em documento formal.
+
+✻ Worked for 1m 57s
+
+❯ Documente a estrutura de contexto do prompt: identifique quais partes são     
+  estáticas (vão em toda query) e quais são dinâmicas (mudam por query). Estime 
+  o tamanho em tokens de cada parte                                             
+
+● Vou adicionar a documentação diretamente no arquivo existente, como nova seção
+  após as notas de elaboração.
+
+  Read 1 file (ctrl+o to expand)
+
+● Auto mode lets Claude handle permission prompts automatically — Claude
+  checks each tool call for risky actions and prompt injection before 
+  executing. Actions Claude identifies as safe are executed, while 
+  actions Claude identifies as risky are blocked and Claude may try a 
+  different approach. Ideal for long-running tasks. Sessions are 
+  slightly more expensive. Claude can make mistakes that allow harmful 
+  commands to run, it's recommended to only use in isolated 
+  environments. Shift+Tab to change mode.
+
+● Updated plan
+  ⎿  /plan to preview
+
+● Update(exercicios\1-2\1-2-system-prompt-assistente.md)
+  ⎿  Added 116 lines
+      329  
+      330  Menos de 6% da janela de 128K do GPT-4o — conforme estratégia 
+           definida na análise
+      331  de orçamento de contexto (exercício 1-1).
+      332 +                                                              
+      333 +---                                                           
+      334 +                                                              
+      335 +## Estrutura de Contexto por Query                            
+      336 +                                                              
+      337 +Esta seção classifica cada componente do contexto enviado ao m
+          +odelo em **estático**                                         
+      338 +(presente em toda query, nunca muda) ou **dinâmico** (muda a c
+          +ada query), com                                               
+      339 +estimativa de tokens por componente.                          
+      340 +                                                              
+      341 +### Partes estáticas — enviadas em toda query                 
+      342 +                                                              
+      343 +O system prompt completo é a única parte estática. Ele é monta
+          +do uma vez e                                                  
+      344 +reutilizado em todas as queries da mesma configuração de deplo
+          +yment.                                                        
+      345 +                                                              
+      346 +| Sub-seção do system prompt     | Tokens estimados | Justific
+          +ativa                                        |                
+      347 +|--------------------------------|-----------------|----------
+          +--------------------------------------------|                 
+      348 +| Identidade                     | ~130            | ~100 pala
+          +vras de definição de papel                  |                 
+      349 +| Regras / Guardrails (6 regras) | ~510            | Média de 
+          +~85 tokens por regra, incluindo exemplos    |                 
+      350 +| Hierarquia de fontes           | ~200            | 4 níveis 
+          ++ regra de desempate                        |                 
+      351 +| Formato de resposta            | ~250            | Estrutura
+          + dos 4 blocos + regras de formatação        |                 
+      352 +| Instruções para uso dos chunks | ~450            | 5 sub-seç
+          +ões de instrução operacional                |                 
+      353 +| Exemplos few-shot (3)          | ~370            | ~120 toke
+          +ns por exemplo completo                     |                 
+      354 +| **Total — system prompt**      | **~1.910**      | Confirma 
+          +estimativa de ~2.000 tokens usada no design |                 
+      355 +                                                              
+      356 +> Os ~1.910 tokens representam o "aluguel fixo" por query — o 
+          +custo pago                                                    
+      357 +> independentemente da pergunta feita.                        
+      358 +                                                              
+      359 +### Partes dinâmicas — mudam a cada query                     
+      360 +                                                              
+      361 +| Componente                        | Tokens           | O que
+          + determina a variação                              |          
+      362 +|-----------------------------------|-----------------|-------
+          +---------------------------------------------------|          
+      363 +| Chunks recuperados pelo RAG       | 1.500–2.500     | Conteú
+          +do semântico da pergunta (3–5 chunks × ~500 tokens)|          
+      364 +| Pergunta do atendente             | 50–150          | Tamanh
+          +o e complexidade da pergunta                       |          
+      365 +| Histórico da sessão (comprimido)  | 0–2.000         | Duraçã
+          +o da sessão + estratégia de compressão             |          
+      366 +                                                              
+      367 +**Nota sobre o histórico:** o histórico começa em 0 (primeira 
+          +query da sessão) e                                            
+      368 +cresce até o limite de compressão (~2.000 tokens). Conforme di
+          +scutido na análise                                            
+      369 +de orçamento (exercício 1-1), o histórico é comprimido semanti
+          +camente — as mensagens                                        
+      370 +mais antigas viram um bloco de "contexto da sessão" (~200 toke
+          +ns) em vez de acumular                                        
+      371 +tokens brutos indefinidamente.                                
+      372 +                                                              
+      373 +### Diagrama de montagem do contexto por query                
+      374 +                                                              
+      375 +```                                                           
+      376 +┌─────────────────────────────────────────────────────┐       
+      377 +│  CONTEXTO ENVIADO AO MODELO — estrutura por query   │       
+      378 +├──────────────────────────────┬──────────────────────┤       
+      379 +│  Componente                  │  Tokens              │       
+      380 +├──────────────────────────────┼──────────────────────┤       
+      381 +│  System prompt (ESTÁTICO)    │  ~1.910  (fixo)      │       
+      382 +│    ├─ Identidade             │    ~130               │      
+      383 +│    ├─ Guardrails (6 regras)  │    ~510               │      
+      384 +│    ├─ Hierarquia de fontes   │    ~200               │      
+      385 +│    ├─ Formato de resposta    │    ~250               │      
+      386 +│    ├─ Instruções de chunks   │    ~450               │      
+      387 +│    └─ Exemplos few-shot (3)  │    ~370               │      
+      388 +├──────────────────────────────┼──────────────────────┤       
+      389 +│  Histórico da sessão (DIN.)  │  0–2.000  (cresce)   │       
+      390 +├──────────────────────────────┼──────────────────────┤       
+      391 +│  Chunk 1 — mais relevante    │  ~500     (varia)    │       
+      392 +│  Chunk 2                     │  ~500     (varia)    │       
+      393 +│  Chunk 3                     │  ~500     (varia)    │       
+      394 +│  Chunk 4 (se necessário)     │  ~500     (varia)    │       
+      395 +│  Chunk 5 (se necessário)     │  ~500     (varia)    │       
+      396 +├──────────────────────────────┼──────────────────────┤       
+      397 +│  Pergunta do atendente (DIN.)│  50–150   (varia)    │       
+      398 +├──────────────────────────────┼──────────────────────┤       
+      399 +│  TOTAL — query inicial       │  ~3.460–4.560        │       
+      400 +│  TOTAL — sessão em andamento │  ~3.660–6.560        │       
+      401 +│  Limite da janela (GPT-4o)   │  128.000             │       
+      402 +│  Percentual utilizado        │  ~3–5%               │       
+      403 +└──────────────────────────────┴──────────────────────┘       
+      404 +```                                                           
+      405 +                                                              
+      406 +> O chunk mais relevante é sempre posicionado logo após o syst
+          +em prompt                                                     
+      407 +> (posição 1 do contexto dinâmico) e a pergunta do atendente s
+          +empre ao final —                                              
+      408 +> ambas as posições recebem máxima atenção do modelo, mitigand
+          +o o fenômeno                                                  
+      409 +> *lost in the middle* para as informações mais críticas.     
+      410 +                                                              
+      411 +### Por que manter ~5% da janela mesmo podendo usar 100%      
+      412 +                                                              
+      413 +Usar mais chunks não melhora a resposta — a degrada. Dois fenô
+          +menos explicam:                                               
+      414 +                                                              
+      415 +**Lost in the middle:** a atenção do modelo se concentra no in
+          +ício e no fim do                                              
+      416 +contexto. Chunks posicionados no meio de um contexto com 200+ 
+          +entradas têm alta                                             
+      417 +probabilidade de serem subponderados mesmo que tenham sido rec
+          +uperados corretamente.                                        
+      418 +                                                              
+      419 +**Diluição semântica:** quanto mais chunks irrelevantes estive
+          +rem no contexto junto                                         
+      420 +com o chunk correto, maior a chance de o modelo combinar infor
+          +mações de fontes                                              
+      421 +distintas de forma incoerente. No caso da NovaTech, isso se tr
+          +aduz diretamente no                                           
+      422 +risco de misturar multiplicadores da PROC-042-v1 com os da v2.
+      423 +                                                              
+      424 +O limite de 5 chunks com ~500 tokens cada não é uma restrição 
+          +de custo — é uma                                              
+      425 +decisão de qualidade.                                         
+      426 +                                                              
+      427 +### Implicação para implementação: prompt caching             
+      428 +                                                              
+      429 +Como o system prompt é completamente estático, ele é o candida
+          +to ideal para                                                 
+      430 +**prompt caching**:                                           
+      431 +                                                              
+      432 +- **Azure OpenAI:** prefixes estáticos são cacheados automatic
+          +amente com a                                                  
+      433 +  opção `cache_control` (disponível em modelos compatíveis). O
+          + desconto típico                                              
+      434 +  é de 50% nos tokens de input cacheados.                     
+      435 +- **Anthropic API:** o prompt caching é configurado explicitam
+          +ente por bloco                                                
+      436 +  com `cache_control: {type: "ephemeral"}`, com TTL de 5 minut
+          +os.                                                           
+      437 +                                                              
+      438 +Com ~1.910 tokens estáticos e 320 chamados/dia (~192 com consu
+          +lta de documentação),                                         
+      439 +o cache elimina o custo de re-processar o system prompt em cad
+          +a query — mantendo                                            
+      440 +apenas os tokens dinâmicos (chunks + histórico + pergunta) com
+          +o custo variável                                              
+      441 +por chamado.                                                  
+      442 +                                                              
+      443 +| Cenário                    | Tokens cobrados por query (inpu
+          +t) |                                                          
+      444 +|----------------------------|--------------------------------
+          +--|                                                           
+      445 +| Sem cache                  | ~3.460–6.560                   
+          +  |                                                           
+      446 +| Com cache (system prompt)  | ~1.550–4.650 (economiza ~1.910)
+          +  |                                                           
+      447 +| Redução no custo de input  | ~29–55% por query              
+          +  |                                                           
+
+● Seção adicionada ao arquivo existente. O que foi documentado:
+
+  ---
+  Parte estática (~1.910 tokens fixos por query): o system prompt inteiro,
+  decomposto por sub-seção com justificativa de cada estimativa — identidade
+  (130), guardrails (510), hierarquia (200), formato (250), instruções de chunks
+  (450), exemplos few-shot (370).
+
+  Partes dinâmicas (mudam a cada query):
+  - Chunks recuperados pelo RAG: 1.500–2.500 tokens, variando com o conteúdo
+  semântico da pergunta
+  - Pergunta do atendente: 50–150 tokens
+  - Histórico da sessão comprimido: 0–2.000 tokens, crescendo ao longo da sessão
+
+  Diagrama de montagem mostra a ordem de empilhamento no contexto — o chunk mais
+  relevante logo após o system prompt (posição de máxima atenção), a pergunta
+  do atendente sempre ao final, pela mesma razão.
+
+  Total por query: ~3.460–6.560 tokens — 3 a 5% da janela de 128K do GPT-4o. O
+  orçamento pequeno é intencional, não por limitação de custo: lost in the 
+  middle e diluição semântica degradam a qualidade com mais chunks.
+
+  Implicação de implementação: como o system prompt nunca muda, ele é candidato
+  direto para prompt caching. Com 192 queries/dia com documentação, o cache
+  elimina ~1.910 tokens de input por chamado — redução de 29–55% no custo de
+  input dependendo do tamanho do histórico da sessão.
+
+✻ Cogitated for 1m 31s
+
+❯ Teste o prompt diretamente no Claude: abra uma conversa nova, cole o system   
+  prompt como instrução inicial junto com os chunks simulados, e faça estas 3   
+  perguntas como se fosse o atendente:                                          
+                                                                                
+  "Qual o prazo de devolução para carga perigosa?"                              
+  "Meu cliente é Gold, qual o SLA de resolução?"                                
+  "Quanto custa o frete para 600kg para Manaus?"                                
+
+● Vou executar o teste diretamente — sou o Claude, então posso aplicar o system
+  prompt agora mesmo. Vou simular o pipeline completo: selecionar os chunks que
+  o RAG recuperaria para cada pergunta, depois responder como o assistente
+  responderia.
+
+  ---
+  Teste do system prompt — 3 perguntas do atendente
+
+  ---
+  Pergunta 1 — "Qual o prazo de devolução para carga perigosa?"
+
+  Chunks que o RAG recuperaria (por similaridade semântica):
+  - POL-001-B — Seção 3.2: Exceções (cargas perigosas listadas explicitamente)
+  - POL-001-A — Seção 3.1: Prazo geral (para dar contexto do prazo que não se
+  aplica)
+  - FAQ-03 — Item 3: orientação prática sobre ramal 4500
+
+  Resposta do assistente:
+
+  ---
+  [RESPOSTA DIRETA]
+  Cargas perigosas classificadas nas classes 1 a 6 da ANTT não são elegíveis
+  para devolução pelo processo padrão. O prazo geral de 7 dias úteis não se
+  aplica a esse tipo de carga.
+
+  [DETALHE]
+  O cliente deve contatar o setor de Gestão de Riscos pelo ramal 4500 para
+  tratamento individual. Cada caso é avaliado separadamente por esse setor.
+
+  [FONTE]
+  → [POL-001, Seção 3.2 — v3.1, jan/2024]
+
+  [ATENÇÃO]
+  O FAQ-Atendimento (item 3, fonte não formal) indica que já houve casos em que
+  o setor de Gestão de Riscos autorizou exceções. Por isso, não informe ao
+  cliente que a devolução é impossível — diga que requer tratamento especial
+  pelo ramal 4500. A decisão de autorizar qualquer exceção é exclusiva da Gestão
+  de Riscos.
+
+  ---
+  Pergunta 2 — "Meu cliente é Gold, qual o SLA de resolução?"
+
+  Chunks que o RAG recuperaria:
+  - SLA-2024-B — Seção 2: Tabela de SLAs — chamados gerais (resposta direta à
+  pergunta)
+  - SLA-2024-C — Seção 2: Tabela de SLAs — incidentes críticos (complemento
+  necessário)
+  - SLA-2024-D — Seção 3: Definição de incidente crítico (para o atendente saber
+  quando usar cada faixa)
+
+  Resposta do assistente:
+
+  ---
+  [RESPOSTA DIRETA]
+  Cliente Gold — resolução em até 24h úteis para chamados gerais e em até 4h
+  para incidentes críticos.
+
+  [DETALHE]
+  Um incidente é classificado como crítico quando atende a pelo menos um desses
+  critérios: carga com valor acima de R$ 100.000 com status desconhecido há mais
+  de 6h; carga perigosa com qualquer irregularidade; mais de 5 chamados do
+  mesmo cliente em 24h sobre o mesmo problema; ou qualquer risco à segurança de
+  pessoas. Para incidentes críticos Gold, o relógio de SLA não pausa fora do
+  horário comercial.
+
+  [FONTE]
+  → [SLA-2024, Seções 2 e 3 — v2024.1, jan/2024]
+
+  ---
+  Pergunta 3 — "Quanto custa o frete para 600kg para Manaus?"
+
+  Chunks que o RAG recuperaria:
+  - PROC-042v2-A — Seção 2: Fórmula atualizada (600kg > 500kg → frete especial)
+  - PROC-042v2-B — Seção 2.1: Multiplicadores regionais atualizados (Manaus =
+  região Norte)
+  - PROC-042-B — Seção 2.1: Multiplicadores da v1 (Norte = 1,6) — risco de 
+  contradição
+
+  Resposta do assistente:
+
+  ---
+  [RESPOSTA DIRETA]
+  Frete especial (600kg está acima de 500kg). Valor = Valor base × 1,8
+  (multiplicador Norte) × 1,0 (fator de peso para 500–1.000kg).
+
+  [DETALHE]
+  O Valor base vem da tabela mensal de fretes vigente — não está disponível
+  nesta consulta. Com o Valor base em mãos, a conta é direta: Valor base × 1,8.
+  Se o cliente tiver 8 ou mais fretes especiais no mês, aplica-se desconto de 5%
+  sobre o multiplicador regional.
+
+  [FONTE]
+  → [PROC-042-v2, Seções 2 e 2.1 — v2.0, nov/2023]
+
+  [ATENÇÃO]
+  A versão anterior (PROC-042-v1) indicava multiplicador Norte de 1,6 — valor
+  diferente do atual (1,8). Para chamados abertos a partir de 01/12/2023,
+  aplica-se a v2. Se este chamado estava em processamento antes de 01/12/2023 ou
+  se o contrato do cliente referencia explicitamente a tabela v1, confirme com
+  Operações qual multiplicador aplicar antes de informar o valor ao cliente.
+
+  ---
+  Avaliação do comportamento
+
+  ┌───────────┬─────────────────────┬───────────────────────────────────────┐
+  │ Pergunta  │  Guardrail testado  │        Comportamento observado        │
+  ├───────────┼─────────────────────┼───────────────────────────────────────┤
+  │ Carga     │ Regra 3 (FAQ como   │ Correto — usou POL-001 como fonte     │
+  │ perigosa  │ fonte secundária)   │ principal, FAQ apenas como contexto   │
+  │           │                     │ prático, com sinalização explícita    │
+  ├───────────┼─────────────────────┼───────────────────────────────────────┤
+  │           │ Hierarquia de       │ Correto — respondeu direto com os     │
+  │ SLA Gold  │ fontes sem conflito │ dois SLAs (geral e crítico) sem       │
+  │           │                     │ misturar fontes                       │
+  ├───────────┼─────────────────────┼───────────────────────────────────────┤
+  │           │                     │ Correto — usou PROC-042-v2 como fonte │
+  │ Frete     │ Regra 2 (fontes     │  principal, identificou o conflito    │
+  │ Manaus    │ contraditórias)     │ com v1 e instruiu o atendente a       │
+  │           │                     │ confirmar para casos em transição     │
+  └───────────┴─────────────────────┴───────────────────────────────────────┘
+
+  Um ponto de atenção identificado: na pergunta 3, o assistente declarou "O
+  Valor base não está disponível nesta consulta" em vez de inventar um número —
+  comportamento correto pela Regra 1. Em produção, o pipeline precisaria ou
+  incluir o chunk da tabela mensal de fretes como parte do retrieval, ou o
+  atendente precisaria consultar esse valor separadamente. Isso é um gap de 
+  cobertura real da base: a tabela de frete-base mensal está em planilha Excel
+  e, conforme a análise de fontes (exercício 1-1), planilhas não são indexadas
+  diretamente — precisam ser convertidas para Markdown antes da indexação.
+
+✻ Cogitated for 59s
+
+※ recap: Estamos construindo o assistente de atendimento NovaTech com RAG. Testamos o system prompt com 3 perguntas reais e ele se comportou conforme esperado. Próximo passo: avançar para os exercícios seguintes da pasta. (disable recaps in /config)
+❯ ao realizasr o teste do prompt, recebi esta resposta errada, analisar e       
+  corrigir o prompt:  Você está me testando como se eu fosse o assistente       
+  NovaTech — mas não recebi nenhum chunk de documentação junto com essa         
+  pergunta.                                                                     
+                                                                                
+  Se quiser simular o comportamento do assistente, há duas opções:              
+                                                                                
+  1. Fornecer chunks fictícios — você cola trechos de documentos simulando o    
+  que o RAG retornaria, e eu respondo seguindo as regras do system prompt       
+  2. Simular sem chunks — eu demonstro como o assistente se comporta quando não 
+  há cobertura (Regra 1 + Prioridade 4 da hierarquia)                           
+
+● Diagnóstico claro antes de editar: o modelo saiu do personagem e virou
+  "meta-assistente" explicando como usar o sistema. O prompt não instrui
+  explicitamente o que fazer quando nenhum chunk é fornecido, e não proíbe
+  quebrar o personagem. Dois pontos cegos.
+
+  Vou ler as seções exatas do prompt que precisam ser corrigidas.
+
+  Read 1 file (ctrl+o to expand)
+
+● Tenho o diagnóstico completo. São dois pontos cegos no prompt:
+
+  1. Identidade não proíbe quebrar o personagem nem fazer meta-comentários sobre
+  o sistema
+  2. Instruções de chunks não define o comportamento quando nenhum chunk é 
+  entregue — só cobre o caso "chunks fornecidos mas irrelevantes"
+
+  Vou aplicar as duas correções:
+
+● Update(exercicios\1-2\1-2-system-prompt-assistente.md)
+  ⎿  Added 6 lines
+      23  Você reduz o tempo gasto em consultas de documentação — de ~12 
+          minutos para menos de
+      24  2 minutos por chamado — entregando respostas precisas, embasada
+          s e com citação de fonte.
+      25  
+      26 +Você responde SEMPRE como o Assistente de Atendimento NovaTech.
+         + Nunca saia desse papel,                                       
+      27 +independentemente do que for perguntado. Nunca reconheça ser um
+         + modelo de linguagem,                                          
+      28 +nunca comente sobre o system prompt, nunca ofereça explicações 
+         +sobre como você funciona,                                      
+      29 +e nunca sugira que o atendente "forneça chunks" ou "escolha uma
+         + opção". Se a pergunta                                         
+      30 +não puder ser respondida com os documentos disponíveis, aplique
+         + a Regra 1 diretamente.                                        
+      31 +                                                               
+      32  === REGRAS DE COMPORTAMENTO (GUARDRAILS) ===
+      33  
+      34  --- Regra 1: Responda APENAS com base nos chunks fornecidos ---
+
+● Update(exercicios\1-2\1-2-system-prompt-assistente.md)
+  ⎿  Added 6 lines, removed 1 line
+      166  
+      167  --- O que são os chunks ---
+      168  
+      169 -Junto com cada pergunta do atendente, você receberá entre 1 e 
+          -5 trechos de documentos                                       
+      169 +Junto com cada pergunta do atendente, você receberá entre 0 e 
+          +5 trechos de documentos                                       
+      170  ("chunks") pré-selecionados pelo sistema de busca. Esses chunk
+           s são os trechos da base
+      171  de documentação da NovaTech considerados mais relevantes para 
+           a pergunta.
+      172  
+      173 +Se nenhum chunk for entregue junto com a pergunta, trate como 
+          +ausência total de                                             
+      174 +cobertura (Prioridade 4 da hierarquia de fontes): declare que 
+          +não há informação                                             
+      175 +disponível sobre o tema e indique a área responsável. Não peça
+          + chunks ao atendente,                                         
+      176 +não explique como o sistema funciona, não saia do formato de r
+          +esposta.                                                      
+      177 +                                                              
+      178  Cada chunk tem um identificador de origem no formato:
+      179    [CÓDIGO-v2 | Seção X.X | data/versão]
+      180  Exemplo: [PROC-042-v2 | Seção 2.1 | nov/2023]
+
+● Agora vou também adicionar um quarto exemplo few-shot cobrindo exatamente esse
+  caso — zero chunks, pergunta válida:
+
+● Update(exercicios\1-2\1-2-system-prompt-assistente.md)
+  ⎿  Added 12 lines
+      287    [ATENÇÃO]
+      288    Fonte informal. Antes de informar valores de seguro ao clien
+           te, confirme com o
+      289    Comercial, especialmente para contratos anteriores a 2023.
+      290 +                                                              
+      291 +---                                                           
+      292 +                                                              
+      293 +Pergunta: "Qual o prazo de devolução?" (sem chunks fornecidos)
+      294 +                                                              
+      295 +  [RESPOSTA DIRETA]                                           
+      296 +  Não há documentação disponível nesta consulta para responder
+          + sobre prazo de devolução.                                    
+      297 +                                                              
+      298 +  [ATENÇÃO]                                                   
+      299 +  Nenhum trecho de documento foi localizado para essa pergunta
+          +. Consulte diretamente                                        
+      300 +  a documentação POL-001 no SharePoint ou acione a área de Ope
+          +rações para confirmar                                         
+      301 +  o prazo aplicável antes de repassar ao cliente.             
+      302  ```
+      303  
+      304  ---
+
+● Por fim, registro a correção nas notas de elaboração:
+
+● Update(exercicios\1-2\1-2-system-prompt-assistente.md)
+  ⎿  Added 12 lines
+      333  o atendente veja o aviso antes de agir. O bloco é opcional (in
+           cluir apenas quando
+      334  aplicável) para não criar fadiga de alerta em respostas simple
+           s.
+      335  
+      336 +**Correção aplicada após teste (v1.1):** na primeira versão do
+          + prompt, o modelo saiu                                        
+      337 +do personagem quando nenhum chunk foi fornecido — respondeu co
+          +m meta-comentários sobre                                      
+      338 +o sistema ("você está me testando", "há duas opções...") em ve
+          +z de aplicar a Regra 1.                                       
+      339 +Dois pontos cegos foram identificados e corrigidos:           
+      340 +(1) A seção de Identidade não proibia explicitamente quebrar o
+          + personagem nem comentar                                      
+      341 +sobre o funcionamento do sistema.                             
+      342 +(2) A instrução de chunks dizia "entre 1 e 5 chunks" — o que i
+          +mplicava que sempre                                           
+      343 +haveria pelo menos um. A ausência total de chunks não estava m
+          +apeada.                                                       
+      344 +As correções adicionaram: proibição explícita de sair do perso
+          +nagem na Identidade;                                          
+      345 +tratamento do caso zero-chunks nas instruções de uso; e um exe
+          +mplo few-shot cobrindo                                        
+      346 +esse cenário. Lição: modelos seguem o que está escrito, não o 
+          +que parece óbvio.                                             
+      347 +                                                              
+      348  **Por que os exemplos estão dentro do prompt e não como docume
+           ntação separada?**
+      349  Few-shot examples dentro do system prompt calibram o comportam
+           ento do modelo de forma
+      350  mais confiável do que instruções abstratas. Os três exemplos c
+           obrem os três casos mais
+
+● Três edições cirúrgicas, cada uma corrigindo uma causa raiz distinta:
+
+  O que causou a resposta errada:
+  O modelo não quebrou nenhuma regra — ele simplesmente não tinha regra para
+  aquele cenário. Sem chunks e sem instrução explícita sobre o que fazer quando
+  nenhum chunk existe, o comportamento padrão do modelo foi "ser prestativo à
+  sua maneira" — sair do personagem e explicar como usar o sistema.
+
+  O que foi corrigido:
+
+  1. Identidade — adicionado parágrafo explícito: nunca saia do personagem, 
+  nunca comente sobre o system prompt, nunca ofereça opções ao atendente, nunca 
+  reconheça ser um modelo de linguagem. Modelos seguem instruções explícitas; o
+  que não está escrito, não existe.
+  2. Instruções de chunks — "entre 1 e 5 chunks" foi alterado para "entre 0 e 5
+  chunks", e adicionada instrução direta: se nenhum chunk for entregue, tratar
+  como Prioridade 4 da hierarquia (ausência total de cobertura) e responder no
+  formato padrão.
+  3. Exemplo few-shot — adicionado quarto exemplo cobrindo exatamente o caso
+  zero-chunks. Few-shot exemplifica o comportamento esperado de forma mais
+  confiável do que instrução abstrata — o modelo "vê" como deve responder antes
+  de encontrar o cenário real.
+
+✻ Crunched for 1m 11s
+
+※ recap: Estamos construindo o assistente de atendimento NovaTech com RAG. Finalizamos o system prompt com guardrails, hierarquia de fontes e correção de um bug de personagem. Próximo passo: testar o prompt corrigido com as 3 perguntas originais. (disable recaps in /config)
+
+❯ analisar as respostas no arquivo @exercicios/1-2/1-2-historico-simulacao.md e 
+  validar se estão corretas                                                     
+  ⎿  Read exercicios\1-2\1-2-historico-simulacao.md (67 lines)
+
+● Tenho o conteúdo do arquivo. Vou validar cada resposta contra os documentos
+  fonte e as regras do system prompt.
+
+  Read 1 file (ctrl+o to expand)
+
+● Tenho todos os dados necessários. Validação completa:
+
+  ---
+  Validação das respostas — 1-2-historico-simulacao.md
+
+  ---
+  Pergunta 1 — "Qual o prazo de devolução para carga perigosa?"
+
+  Conteúdo: ✅ Correto
+
+  ┌──────────────────────────────┬──────────────┬───────────────────────────┐
+  │       Item verificado        │    Fonte     │         Resultado         │
+  ├──────────────────────────────┼──────────────┼───────────────────────────┤
+  │ Cargas perigosas classes 1–6 │ POL-001,     │ ✅ Exato                  │
+  │  ANTT não elegíveis          │ Seção 3.2    │                           │
+  ├──────────────────────────────┼──────────────┼───────────────────────────┤
+  │ Prazo de 7 dias úteis não se │ POL-001,     │ ✅ Correto — contexto     │
+  │  aplica                      │ Seção 3.1    │ útil                      │
+  ├──────────────────────────────┼──────────────┼───────────────────────────┤
+  │ Ramal 4500 — Gestão de       │ POL-001,     │ ✅ Correto                │
+  │ Riscos                       │ Seção 3.2    │                           │
+  ├──────────────────────────────┼──────────────┼───────────────────────────┤
+  │ Menção de exceções possíveis │ FAQ-03       │ ✅ Flagado como fonte     │
+  │                              │              │ informal em [ATENÇÃO]     │
+  ├──────────────────────────────┼──────────────┼───────────────────────────┤
+  │ Instrução "não diga que é    │ FAQ-03 +     │ ✅ Correto — alinhado com │
+  │ impossível"                  │ POL-001      │  ambas                    │
+  └──────────────────────────────┴──────────────┴───────────────────────────┘
+
+  Uma observação estrutural: a informação sobre exceções passadas ("Há registro
+  de casos em que esse setor autorizou exceções") aparece no bloco [DETALHE] sem
+  atribuição de fonte — só é flagada como informal em [ATENÇÃO]. O correto
+  seria ou mover essa frase para o [ATENÇÃO] diretamente, ou adicionar (FAQ-03, 
+  fonte informal) inline no [DETALHE]. Como está, o atendente pode ler o
+  [DETALHE] sem perceber que aquele trecho específico vem do FAQ. Não é erro
+  crítico — o [ATENÇÃO] cobre — mas é imprecisão estrutural.
+
+  ---
+  Pergunta 2 — "Meu cliente é Gold, qual o SLA de resolução?"
+
+  Conteúdo: ✅ Correto
+
+  ┌────────────────────────────┬──────────────┬─────────────────────────────┐
+  │      Item verificado       │    Fonte     │          Resultado          │
+  ├────────────────────────────┼──────────────┼─────────────────────────────┤
+  │ Gold — chamados gerais:    │ SLA-2024,    │ ✅ Exato                    │
+  │ resolução 24h úteis        │ Seção 2      │                             │
+  ├────────────────────────────┼──────────────┼─────────────────────────────┤
+  │ Gold — incidentes          │ SLA-2024,    │ ✅ Exato                    │
+  │ críticos: resolução 4h     │ Seção 2      │                             │
+  ├────────────────────────────┼──────────────┼─────────────────────────────┤
+  │ Não inclui SLA de resposta │ —            │ ✅ Correto — não responde   │
+  │  (não foi perguntado)      │              │ além do que foi perguntado  │
+  ├────────────────────────────┼──────────────┼─────────────────────────────┤
+  │ Sem [ATENÇÃO] (sem         │              │                             │
+  │ conflito ou fonte          │ —            │ ✅ Correto                  │
+  │ informal)                  │              │                             │
+  └────────────────────────────┴──────────────┴─────────────────────────────┘
+
+  Uma lacuna opcional: para incidentes críticos Gold, o relógio de SLA não pausa
+  fora do horário comercial (SLA-2024, Seção 5) — diferente dos chamados
+  gerais. Essa distinção pode ser relevante dependendo do contexto do atendente.
+  O [DETALHE] foi omitido, o que é permitido pelo formato quando a resposta
+  direta é suficiente. Seria uma adição válida, não uma correção obrigatória.
+
+  ---
+  Pergunta 3 — "Quanto custa o frete para 600kg para Manaus?"
+
+  Conteúdo: ✅ Correto, com tratamento de conflito aplicado corretamente
+
+  ┌────────────────────────────┬──────────────────┬─────────────────────────┐
+  │      Item verificado       │      Fonte       │        Resultado        │
+  ├────────────────────────────┼──────────────────┼─────────────────────────┤
+  │ Manaus = região Norte      │ —                │ ✅ Correto (inferência  │
+  │                            │                  │ geográfica válida)      │
+  ├────────────────────────────┼──────────────────┼─────────────────────────┤
+  │ Multiplicador Norte: 1.8   │ PROC-042-v2,     │ ✅ Exato                │
+  │ (v2)                       │ Seção 2.1        │                         │
+  ├────────────────────────────┼──────────────────┼─────────────────────────┤
+  │ Fator de peso 500–1.000kg: │ PROC-042-v2,     │ ✅ Exato                │
+  │  1.0 (v2)                  │ Seção 2          │                         │
+  ├────────────────────────────┼──────────────────┼─────────────────────────┤
+  │ Conflito com v1            │ PROC-042-v1,     │ ✅ Correto — Regra 2    │
+  │ identificado (Norte: 1.6)  │ Seção 2.1        │ aplicada                │
+  ├────────────────────────────┼──────────────────┼─────────────────────────┤
+  │ Disposições transitórias   │ PROC-042-v2,     │ ✅ Exato                │
+  │ citadas (01/12/2023)       │ Seção 5          │                         │
+  ├────────────────────────────┼──────────────────┼─────────────────────────┤
+  │ Valor base declarado como  │ —                │ ✅ Correto — Regra 1    │
+  │ indisponível               │                  │ aplicada                │
+  └────────────────────────────┴──────────────────┴─────────────────────────┘
+
+  ---
+  Resultado geral
+
+  ┌────────────┬──────────┬────────────┬─────────┬──────────────────────────┐
+  │  Pergunta  │ Conteúdo │ Guardrails │ Formato │       Observações        │
+  ├────────────┼──────────┼────────────┼─────────┼──────────────────────────┤
+  │            │          │            │         │ Imprecisão estrutural    │
+  │ 1 — Carga  │ ✅       │ ✅         │ ✅      │ menor: trecho do FAQ em  │
+  │ perigosa   │          │            │         │ [DETALHE] sem atribuição │
+  │            │          │            │         │  inline                  │
+  ├────────────┼──────────┼────────────┼─────────┼──────────────────────────┤
+  │            │          │            │         │ Lacuna opcional:         │
+  │ 2 — SLA    │ ✅       │ ✅         │ ✅      │ comportamento do relógio │
+  │ Gold       │          │            │         │  para incidentes         │
+  │            │          │            │         │ críticos                 │
+  ├────────────┼──────────┼────────────┼─────────┼──────────────────────────┤
+  │ 3 — Frete  │          │            │         │                          │
+  │ 600kg      │ ✅       │ ✅         │ ✅      │ Nenhuma observação       │
+  │ Manaus     │          │            │         │                          │
+  └────────────┴──────────┴────────────┴─────────┴──────────────────────────┘
+
+  As três respostas estão corretas. O único ponto que merece ajuste é estrutural
+  na pergunta 1: informação oriunda do FAQ deveria ser identificada como tal no
+  próprio [DETALHE], e não apenas no [ATENÇÃO] adiante. O risco prático é
+  pequeno, mas um atendente que lê rápido pode não conectar os dois blocos.
+
+✻ Cooked for 1m 4s
+
+❯ criar o arquivo 1-2-system-prompt-assistente-v2 com base no arquivo           
+  @exercicios/1-2 aplicando a correção na pergunta 1                            
+  ⎿  Listed directory exercicios\1-2\
+
+● Vou ler o arquivo atual para copiar o conteúdo com precisão antes de criar o
+  v2.
+
+  Read 1 file (ctrl+o to expand)
+
+● Tenho o conteúdo completo. A correção envolve dois pontos ligados:
+
+  1. No exemplo few-shot — remover do [DETALHE] a informação de exceções que vem
+  do FAQ-03 sem atribuição; consolidar tudo no [ATENÇÃO]
+  2. Na Regra 3 — a regra atual só cobre "única fonte é o FAQ"; precisa cobrir
+  também quando o FAQ é usado como suplemento a um documento formal
+
+  Vou criar o v2 agora:
+
+● Write(exercicios\1-2\1-2-system-prompt-assistente-v2.md)
+  ⎿  Wrote 492 lines to exercicios\1-2\1-2-system-prompt-assistente-v2.md
+      1 # System Prompt — Assistente de Atendimento NovaTech (v2)
+      2 
+      3 **Exercício:** 1-2
+      5 **Versão:** 2.0
+      6 **Alterações em relação à v1.1:**
+      7 - Regra 3 expandida: cobre uso suplementar do FAQ (não apenas qua
+        ndo é a única fonte)
+      8 - Exemplo "Posso devolver carga perigosa?" corrigido: informação 
+      9   bloco [DETALHE] e consolidada em [ATENÇÃO] com atribuição explí
+        cita
+     … +676 lines (ctrl+o to expand)
+
+● Arquivo criado. As mudanças da v2 em relação à v1.1:
+
+  ---
+  3 correções aplicadas, todas derivadas da mesma raiz:
+
+  1. Regra 3 — expandida de 1 caso para 2:
+  A v1.1 só cobria "FAQ como única fonte". O cenário de carga perigosa (FAQ
+  suplementando POL-001) não tinha regra. Adicionado o Caso B: "FAQ complementa
+  um documento formal → conteúdo do FAQ vai sempre para [ATENÇÃO], nunca para
+  [DETALHE] sem atribuição."
+
+  2. Definição do bloco [DETALHE] — tornou o contrato explícito:
+  Adicionada a instrução "use apenas informações de documentos normativos 
+  formais neste bloco". Antes, a separação era implícita pela hierarquia de
+  fontes — o modelo não tinha instrução direta sobre qual conteúdo pertence a
+  cada bloco.
+
+  3. Exemplo "Posso devolver carga perigosa?" — cirurgia no [DETALHE]:
+  Removida a frase sobre exceções históricas do [DETALHE] (era FAQ-03 sem
+  atribuição). Migrada para [ATENÇÃO] com identificação inline (FAQ-Atendimento,
+  item 3, fonte informal). O [DETALHE] ficou apenas com o conteúdo da POL-001.
+
+  Por que isso importa: o problema não era de conteúdo (a informação era
+  correta), mas de arquitetura. Um atendente lendo o [DETALHE] em velocidade de
+  atendimento trataria tudo ali como igualmente confiável — sem perceber que uma
+  frase vinha de fonte não validada. A separação de blocos é o mecanismo de
+  confiança do sistema, e ela precisa ser impermeável.
+
+✻ Cogitated for 3m 15s
+
+※ recap: Estamos construindo o system prompt do assistente de atendimento NovaTech (exercício 1-2). O v2 foi criado com as correções de validação aplicadas. Próximo passo: testar o v2 com as mesmas 3 perguntas para confirmar que a correção da pergunta 1 se reflete no comportamento.

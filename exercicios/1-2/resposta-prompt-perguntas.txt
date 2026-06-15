@@ -1,0 +1,114 @@
+╭─── Claude Code v2.1.177 ─────────────────────────────────────────────────────╮
+│                                                 │ Tips for getting started   │
+│            Welcome back Ageu Machado!           │ Run /init to create a CLA… │
+│                                                 │ ────────────────────────── │
+│                     ▐▛███▜▌                     │ What's new                 │
+│                    ▝▜█████▛▘                    │ Session titles are now ge… │
+│                      ▘▘ ▝▝                      │ Added `footerLinksRegexes… │
+│                                                 │ Improved Bedrock credenti… │
+│   Sonnet 4.6 · Claude Team · DB1 - V (LOTADO)   │ /release-notes for more    │
+│             C:\DB1\IA\dgs-ai-first              │                            │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+
+❯ /clear                                                                        
+
+❯ @exercicios/1-2/1-2-system-prompt-assistente.md                               
+  @pratica/anexo-b-chunks-referencia-rag.md                                     
+  ⎿  Read exercicios\1-2\1-2-system-prompt-assistente.md (483 lines)
+  ⎿  Read pratica\anexo-b-chunks-referencia-rag.md (134 lines)
+
+● Li o system prompt do exercício 1-2 e os chunks de referência do Anexo B. O
+  que você gostaria de fazer? Algumas opções:
+
+  - Testar o assistente — você faz perguntas como atendente e eu respondo no
+  formato definido pelo system prompt, usando os chunks do Anexo B como base
+  - Revisar o system prompt — análise crítica das decisões de design ou
+  sugestões de melhoria
+  - Outro objetivo — me diga o que precisa
+
+✻ Sautéed for 9s
+
+❯ Qual o prazo de devolução para carga perigosa?                                
+
+● [RESPOSTA DIRETA]
+  Carga perigosa classificada nas classes 1 a 6 da ANTT não é elegível para 
+  devolução pelo processo padrão — portanto, não há prazo de devolução aplicável
+  a esse tipo de carga.
+
+  [DETALHE]
+  O prazo geral de 7 dias úteis (POL-001, Seção 3.1) se aplica apenas a cargas
+  elegíveis para o processo padrão. Para cargas perigosas, o cliente deve entrar
+  em contato com o setor de Gestão de Riscos (ramal 4500) para tratamento
+  individual. Há registro de casos em que esse setor autorizou exceções, mas a
+  decisão é tomada caso a caso — não pelo atendimento padrão.
+
+  [FONTE]
+  → [POL-001, Seção 3.2 — v3.1, jan/2024]
+  → [POL-001, Seção 3.1 — v3.1, jan/2024]
+
+  [ATENÇÃO]
+  O FAQ-Atendimento (item 3) confirma a orientação de encaminhar ao ramal 4500 e
+  menciona a possibilidade de exceção. Essa informação é consistente com a
+  POL-001, mas a fonte é informal. A decisão de autorizar qualquer exceção é
+  exclusiva da Gestão de Riscos — não informe ao cliente que a devolução "pode
+  ser feita", apenas que requer tratamento especial pelo setor competente.
+
+✻ Crunched for 14s
+
+※ recap: Testando o assistente de atendimento NovaTech do exercício 1-2, simulando perguntas de atendente com base nos chunks do Anexo B. Próximo passo: aguardar a próxima pergunta do atendente para continuar os testes. (disable recaps in /config)
+
+❯ Meu cliente é Gold, qual o SLA de resolução?                                  
+
+● [RESPOSTA DIRETA]
+  Cliente Gold tem resolução em até 24 horas úteis para chamados gerais, e em
+  até 4 horas para incidentes críticos.
+
+  [FONTE]
+  → [SLA-2024, Seção 2 — v2024.1, jan/2024]
+
+✻ Brewed for 3s
+
+❯ Quanto custa o frete para 600kg para Manaus?                                  
+
+● [RESPOSTA DIRETA]
+  Frete = Valor base × 1.8 × 1.0. Manaus é região Norte (multiplicador 1.8) e
+  600kg se enquadra na faixa 500–1.000kg (fator de peso 1.0). O valor final
+  depende do valor base contratual do cliente.
+
+  [FONTE]
+  → [PROC-042-v2, Seção 2.1 — v2.0, nov/2023]
+  → [PROC-042-v2, Seção 2 — v2.0, nov/2023]
+
+  [ATENÇÃO]
+  A versão anterior (PROC-042-v1) indicava multiplicador Norte de 1.6. Para
+  chamados abertos a partir de 01/12/2023, aplica-se a v2 (multiplicador 1.8).
+  Se o chamado foi aberto antes dessa data e ainda está em processamento,
+  confirme com Operações qual versão se aplica ao contrato deste cliente antes
+  de informar o valor.
+
+✻ Churned for 12s
+
+❯ salvar o histórico da conversa na pasta 1-2                                   
+
+  Searched for 1 pattern (ctrl+o to expand)
+
+● Write(exercicios\1-2\1-2-historico-simulacao.md)
+  ⎿  Wrote 66 lines to exercicios\1-2\1-2-historico-simulacao.md
+       1 # Histórico de Simulação — Assistente NovaTech (Exercício 1-2)
+       2 
+       3 **Data:** 2026-06
+         m base no system prompt do exercício 1-2 e nos chunks do Anexo B
+         .
+       5 
+       6 ---
+       7 
+       9 
+      10 **Atendente:** Qual o prazo de devolução para carga perigosa?
+     … +82 lines (ctrl+o to expand)
+
+● Salvo em exercicios/1-2/1-2-historico-simulacao.md com as três perguntas,
+  respostas completas e uma seção de observações sobre como cada guardrail foi
+  aplicado.
+
+✻ Crunched for 31s
