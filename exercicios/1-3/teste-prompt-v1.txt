@@ -1,0 +1,142 @@
+╭─── Claude Code v2.1.177 ─────────────────────────────────────────────────────╮
+│                                                 │ Tips for getting started   │
+│            Welcome back Ageu Machado!           │ Run /init to create a CLA… │
+│                                                 │ ────────────────────────── │
+│                     ▐▛███▜▌                     │ What's new                 │
+│                    ▝▜█████▛▘                    │ Session titles are now ge… │
+│                      ▘▘ ▝▝                      │ Added `footerLinksRegexes… │
+│                                                 │ Improved Bedrock credenti… │
+│   Sonnet 4.6 · Claude Team · DB1 - V (LOTADO)   │ /release-notes for more    │
+│             C:\DB1\IA\dgs-ai-first              │                            │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+
+❯ @pratica/pipeline/prompt.py obter a resposta. Avalie: está correta? Citou     
+  fonte? Respeitou guardrails                                                   
+  ⎿  Read pratica\pipeline\prompt.py (206 lines)
+
+● Vou ler o arquivo de exercício para entender os critérios de avaliação.
+
+  Read 1 file (ctrl+o to expand)
+
+● Agora tenho o contexto completo. Vou analisar o prompt.py contra os critérios
+  do Exercício 1.3 (passo 3) e os guardrails definidos no 1.2.
+
+  ---
+  Avaliação de prompt.py
+
+  Guardrails exigidos (Exercício 1.2)
+
+  ┌─────┬──────────────────────────┬─────────────────────────────┬─────────┐
+  │  #  │        Guardrail         │ Como está no SYSTEM_PROMPT  │ Status  │
+  ├─────┼──────────────────────────┼─────────────────────────────┼─────────┤
+  │     │                          │ Regra 3: "identifique a     │         │
+  │ 1   │ Sempre citar a fonte     │ fonte (ex: 'Conforme        │ ✅      │
+  │     │                          │ POL-001, seção 3.1…')"      │         │
+  ├─────┼──────────────────────────┼─────────────────────────────┼─────────┤
+  │     │ Nunca inventar           │ Regra 1: "Use APENAS as     │         │
+  │ 2   │ prazos/valores           │ informações dos documentos  │ ✅      │
+  │     │                          │ fornecidos"                 │         │
+  ├─────┼──────────────────────────┼─────────────────────────────┼─────────┤
+  │     │ Quando não encontrar,    │ Regra 2: "Recomendo         │ ⚠️      │
+  │ 3   │ dizer explicitamente +   │ consultar diretamente a     │ Parcial │
+  │     │ escalar                  │ equipe responsável"         │         │
+  ├─────┼──────────────────────────┼─────────────────────────────┼─────────┤
+  │ 4   │ Responder em português   │ Ausente no SYSTEM_PROMPT    │ ❌      │
+  │     │ formal mas acessível     │                             │         │
+  └─────┴──────────────────────────┴─────────────────────────────┴─────────┘
+
+  ---
+  Estrutura do prompt — pontos fortes
+
+  Citação de fonte no bloco de contexto (build_prompt, linha 83-86):
+  📌 Fonte 1: [POL-001] 3. Regras de Devolução > 3.1. Prazo geral | Relevância:
+  92.31%
+  A função já expõe doc_id, heading e score antes do texto — o LLM tem tudo para
+  citar corretamente.
+
+  Tratamento de contradição entre versões (Regra 4): cobre exatamente o caso
+  PROC-042-v1 vs v2 que o exercício menciona explicitamente. ✅
+
+  Sinalização de FAQ (Regra 5): flag ⚠️ Informação do FAQ (não oficial) —
+  garante que informações informais não se passem por política oficial. ✅
+
+  Limite de contexto (max_context_chars=4000): chunks que excederiam o orçamento
+  são descartados na linha 96-97. ✅
+
+  ---
+  Problemas identificados
+
+  1. Guardrail de idioma ausente (❌ crítico para o projeto)
+
+  O SYSTEM_PROMPT não instrui o modelo a responder em português. Se o modelo
+  receber a pergunta em inglês ou se o modelo padrão for inglês-first, a
+  resposta pode sair em inglês. Correção simples:
+
+  # Adicionar ao SYSTEM_PROMPT, na seção de regras:
+  "7. **Responda sempre em português formal e acessível**, independentemente do 
+  idioma da pergunta."
+
+  2. Guardrail de escalada vago (⚠️ parcial)
+
+  O exercício especifica "sugerir escalar para o supervisor". O prompt diz
+  "equipe responsável" — funciona, mas é menos acionável para o atendente.
+  Poderia ser:
+
+  "Recomendo escalar para o supervisor ou equipe responsável antes de responder
+  ao cliente."
+
+  3. Formato de resposta não definido (⚠️ risco de inconsistência)
+
+  O prompt não define estrutura de resposta (ex: "responda em até 3 parágrafos",
+  "use bullet points para listas de passos"). O exercício pede respostas claras
+  e acionáveis — sem isso, o formato varia por query.
+
+  4. Contexto no messages misturado na role user (linhas 122-123):
+
+  {"role": "user", "content": f"{context_section}\n\n{user_message}"},
+
+  Contexto + pergunta estão colapsados na mesma mensagem de usuário. Funciona,
+  mas o padrão mais robusto para a API Claude é separar contexto no system e
+  pergunta no user, evitando que o modelo confunda "o que o usuário quer" com "a
+  documentação que foi fornecida".
+
+  ---
+  Simulação de resposta com os chunks do __main__
+
+  Pergunta: "Qual o prazo para devolução de mercadoria?"
+
+  Com o prompt montado, o LLM receberia os 3 chunks de POL-001. A resposta
+  esperada deveria:
+
+  ┌──────────────────────────────┬──────────┬───────────────────────────────┐
+  │           Critério           │ Esperado │   Provável com este prompt    │
+  ├──────────────────────────────┼──────────┼───────────────────────────────┤
+  │ Resposta correta (7 dias     │ ✅       │ ✅ chunk 1 contém a info      │
+  │ úteis)                       │          │                               │
+  ├──────────────────────────────┼──────────┼───────────────────────────────┤
+  │ Citar POL-001, seção         │ ✅       │ ✅ regra 3 instrui            │
+  │                              │          │ explicitamente                │
+  ├──────────────────────────────┼──────────┼───────────────────────────────┤
+  │ Citar exceções (carga        │ ✅       │ ✅ chunk 2 está presente      │
+  │ perigosa)                    │          │                               │
+  ├──────────────────────────────┼──────────┼───────────────────────────────┤
+  │ Dar procedimento (portal,    │ ✅       │ ✅ chunk 3 está presente      │
+  │ fotos)                       │          │                               │
+  ├──────────────────────────────┼──────────┼───────────────────────────────┤
+  │ Respeitar guardrail de não   │ ✅       │ ✅ regra 1 é clara            │
+  │ inventar                     │          │                               │
+  ├──────────────────────────────┼──────────┼───────────────────────────────┤
+  │ Idioma português formal      │ ✅       │ ⚠️ não garantido — guardrail  │
+  │                              │          │ ausente                       │
+  └──────────────────────────────┴──────────┴───────────────────────────────┘
+
+  ---
+  Resumo
+
+  O prompt.py está funcionalmente correto e cobre os guardrails mais críticos
+  (não inventar, citar fonte, sinalizar contradições e FAQ). Os dois gaps são:
+  idioma não está explicitado e o alvo de escalada é genérico. São correções de
+  1-2 linhas no SYSTEM_PROMPT — vale ajustar antes de usar em produção.
+
+✻ Cooked for 1m 0s

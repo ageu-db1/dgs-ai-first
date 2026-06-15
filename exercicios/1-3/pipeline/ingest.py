@@ -16,7 +16,7 @@ import re
 import chromadb
 from sentence_transformers import SentenceTransformer
 
-# ── Configuração ──────────────────────────────────────────────────────────────
+# -- Configuração --------------------------------------------------------------
 
 DOCS_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 
@@ -34,7 +34,7 @@ MODEL_NAME     = "all-MiniLM-L6-v2"
 MAX_CHUNK_CHARS = 1200   # fallback para seções excepcionalmente longas
 
 
-# ── Estratégia de Chunking ────────────────────────────────────────────────────
+# -- Estratégia de Chunking ----------------------------------------------------
 #
 # Abordagem: Heading-Based Chunking (divisão por headings markdown)
 #
@@ -128,10 +128,10 @@ def _make_chunk(doc_id: str, heading: str, text: str, source: str) -> dict:
     return {"doc_id": doc_id, "heading": heading, "text": text, "source": source}
 
 
-# ── Ingestão principal ────────────────────────────────────────────────────────
+# -- Ingestão principal --------------------------------------------------------
 
 def ingest() -> None:
-    print(f"🤖 Carregando modelo de embedding: {MODEL_NAME}")
+    print(f"[AI] Carregando modelo de embedding: {MODEL_NAME}")
     model = SentenceTransformer(MODEL_NAME)
 
     client = chromadb.PersistentClient(path=CHROMA_PATH)
@@ -139,7 +139,7 @@ def ingest() -> None:
     # Recria a coleção para garantir ingestão limpa (idempotente)
     try:
         client.delete_collection(COLLECTION)
-        print(f"🗑️  Coleção anterior '{COLLECTION}' removida.")
+        print(f"[DEL]  Coleção anterior '{COLLECTION}' removida.")
     except Exception:
         pass
 
@@ -156,14 +156,14 @@ def ingest() -> None:
     for filename, doc_id in DOCS:
         filepath = os.path.join(DOCS_DIR, filename)
         if not os.path.exists(filepath):
-            print(f"  ⚠️  Arquivo não encontrado: {filepath}")
+            print(f"  [!]  Arquivo não encontrado: {filepath}")
             continue
 
         with open(filepath, "r", encoding="utf-8") as f:
             text = f.read()
 
         chunks = split_into_chunks(text, doc_id, filename)
-        print(f"  📄 {doc_id}: {len(chunks)} chunks")
+        print(f"  [DOC] {doc_id}: {len(chunks)} chunks")
 
         for chunk in chunks:
             chunk_id = f"{doc_id}-{chunk_idx:04d}"
@@ -177,14 +177,14 @@ def ingest() -> None:
             chunk_idx += 1
 
     if not all_texts:
-        print("❌ Nenhum chunk gerado. Verifique os arquivos de entrada.")
+        print("[ERR] Nenhum chunk gerado. Verifique os arquivos de entrada.")
         return
 
-    print(f"\n🔢 Total de chunks: {len(all_texts)}")
-    print("⚙️  Gerando embeddings (isso pode levar alguns segundos)...")
+    print(f"\n[N] Total de chunks: {len(all_texts)}")
+    print("[...]  Gerando embeddings (isso pode levar alguns segundos)...")
     embeddings = model.encode(all_texts, show_progress_bar=True).tolist()
 
-    print("💾 Armazenando no ChromaDB...")
+    print("[DB] Armazenando no ChromaDB...")
     collection.add(
         ids=all_ids,
         embeddings=embeddings,
@@ -192,7 +192,7 @@ def ingest() -> None:
         metadatas=all_metas,
     )
 
-    print(f"\n✅ Ingestão concluída!")
+    print(f"\n[OK] Ingestão concluída!")
     print(f"   Chunks armazenados : {len(all_texts)}")
     print(f"   Localização DB     : {CHROMA_PATH}")
     print(f"   Coleção            : {COLLECTION}")
