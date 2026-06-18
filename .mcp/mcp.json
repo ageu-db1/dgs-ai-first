@@ -1,0 +1,74 @@
+{
+  "mcpServers": {
+
+    "filesystem-code-rw": {
+      "_comment_scope": "Leitura + escrita nos artefatos que o agente produz: código-fonte, specs SDD, skills, ADRs, prompts versionados e testes. Exclui docs/novatech e data/ (read-only separados) e infra/ (Bicep é narrativo nesta fase, sem provisionamento real).",
+      "_comment_least_privilege": "Nenhum acesso a .env, .github/, infra/ ou à raiz do repo. O agente não pode sobrescrever CI/CD nem arquivos de segredos.",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-filesystem",
+        "./src",
+        "./specs",
+        "./skills",
+        "./docs/adr",
+        "./prompts",
+        "./tests"
+      ]
+    },
+
+    "filesystem-novatech-docs-ro": {
+      "_comment_scope": "Documentação de negócio da NovaTech (equivalente ao Confluence): políticas, processos, glossário e regras de negócio. O agente CONSULTA mas nunca altera — são a fonte de verdade do domínio, mantida pelo cliente.",
+      "_comment_least_privilege": "Escopo restrito a ./docs/novatech/ apenas. Instância separada impede que uma chamada acidental de write_file atinja esta pasta — o server só vê o que está dentro deste path.",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-filesystem",
+        "./docs/novatech"
+      ]
+    },
+
+    "filesystem-corpus-ro": {
+      "_comment_scope": "Corpus de chunks do Anexo B usado para simular o Azure AI Search localmente. O agente faz search_files + read_file para recuperar chunks relevantes durante desenvolvimento e testes — nunca escreve.",
+      "_comment_least_privilege": "Escopo restrito a ./data/retrieval-corpus/ apenas. Separar do filesystem-code-rw garante que o agente não confunda corpus com código-fonte e não possa alterar os dados de teste.",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-filesystem",
+        "./data/retrieval-corpus"
+      ]
+    },
+
+    "git": {
+      "_comment_scope": "Leitura do histórico, diffs, branches e blame do repositório local. Substitui o acesso ao GitHub — não há remoto nesta fase.",
+      "_comment_least_privilege": "mcp-server-git expõe apenas operações de leitura (log, diff, show, branch, blame, status) por padrão. O agente não executa commits, push ou reset autônomos — toda escrita no repo passa por revisão humana.",
+      "command": "uvx",
+      "args": [
+        "mcp-server-git",
+        "--repository",
+        "."
+      ]
+    },
+
+    "memory": {
+      "_comment_scope": "Grafo de conhecimento persistente para linguagem ubíqua, decisões das ADRs e guardrails do projeto. Permite que o agente 'lembre' entre sessões: termos do domínio (Chunk, Vigência, Atendente), limites de context budget (ADR-0002), regras de documentos contraditórios (ADR-0003).",
+      "_comment_least_privilege": "Sem acesso ao filesystem — o grafo é gerenciado internamente pelo server. Não expõe segredos nem arquivos do repositório. Qualquer papel pode gravar entidades; o conteúdo é auditável via read_graph.",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-memory"
+      ]
+    },
+
+    "everything": {
+      "_comment_scope": "Server de exploração e smoke-test das primitivas MCP (Tools, Resources, Prompts). Usado APENAS durante a fase de configuração para validar que o cliente MCP está conectado e funcionando.",
+      "_comment_least_privilege": "Não acessa nenhum path do repositório nem dados reais. DEVE ser removido ou desabilitado ao final da fase de estruturação — manter ativo em desenvolvimento amplia a superfície de ataque sem benefício operacional.",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-everything"
+      ]
+    }
+
+  }
+}

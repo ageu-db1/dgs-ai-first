@@ -1,0 +1,10 @@
+{
+  "chunk_id": "SLA-2024-A",
+  "source_document": "SLA-2024-tabela-sla-clientes.md",
+  "document_version": "2024.1",
+  "document_date": "2024-01-02",
+  "section": "1 - Classificação de clientes",
+  "vigencia": "ativa",
+  "content": "A NovaTech classifica seus clientes em 3 (três) tiers: Gold (contrato anual acima de R$ 500.000 ou mais de 200 operações/mês), Silver (contrato anual entre R$ 100.000 e R$ 500.000 ou entre 50 e 200 operações/mês), e Standard (todos os demais clientes). Não existem outros tiers além dos três listados.",
+  "keywords": ["tier", "Gold", "Silver", "Standard", "classificação", "cliente", "Platinum"]
+}

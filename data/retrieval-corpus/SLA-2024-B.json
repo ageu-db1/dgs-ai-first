@@ -1,0 +1,10 @@
+{
+  "chunk_id": "SLA-2024-B",
+  "source_document": "SLA-2024-tabela-sla-clientes.md",
+  "document_version": "2024.1",
+  "document_date": "2024-01-02",
+  "section": "2 - Tabela de SLAs (chamados gerais)",
+  "vigencia": "ativa",
+  "content": "SLAs para chamados gerais — Gold: resposta em até 2h úteis, resolução em até 24h úteis. Silver: resposta em até 4h úteis, resolução em até 48h úteis. Standard: resposta em até 8h úteis, resolução em até 72h úteis.",
+  "keywords": ["SLA", "chamado geral", "tempo de resposta", "resolução", "Gold", "Silver", "Standard"]
+}

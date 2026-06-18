@@ -1,0 +1,569 @@
+ ▐▛███▜▌   Claude Code v2.1.179
+▝▜█████▛▘  Sonnet 4.6 · Claude Team
+  ▘▘ ▝▝    C:\DB1\IA\dgs-ai-first
+
+
+❯ use como contexto o arquivo @pratica/exercicio-2-fase-estruturacao-dev.md     
+  seção Exercício 2.3, defina a árvore de skills do projeto seguindo a          
+  hierarquia Foundation → Domain → Artifact:                                    
+                                                                                
+  Foundation: convenções globais (ex: error handling, logging, env config,      
+  TypeScript conventions).                                                      
+  Domain: padrões por camada (ex: como endpoints são estruturados, como testes  
+  são escritos, como componentes React são organizados).                        
+  Artifact: receitas de geração específicas (ex: skill para criar endpoint RAG, 
+  skill para criar teste de integração).                                        
+  Para cada skill, defina: nome, descrição (frase-ativação que um agente        
+  reconheceria), quem cria (qual papel), quem consome (qual papel + quais       
+  agentes), e frequência de uso estimada.                                       
+  ⎿  Read pratica\exercicio-2-fase-estruturacao-dev.md (181 lines)
+
+● Vou verificar a estrutura do repositório para contextualizar as skills antes
+  de defini-las.
+
+  Searched for 2 patterns, read 1 file (ctrl+o to expand)
+
+● Tenho tudo que preciso. Vou criar a árvore de skills completa baseada na
+  estrutura do repositório NovaTech.
+
+● Write(specs\skills-tree.md)
+  ⎿  Wrote 379 lines to specs\skills-tree.md
+       1 # Árvore de Skills — NovaTech Assistant
+       2 
+       3 > Exercício 2.3 — Definição de estratégia de skills do projeto  
+       4 > Hierarquia: Foundation → Domain → Artifact
+       5 
+       6 ---
+       7 
+       8 ## Visão geral
+       9 
+      10 ```
+     … +501 lines (ctrl+o to expand)
+
+● Árvore criada em specs/skills-tree.md. Aqui está o resumo estruturado:
+
+  ---
+  Árvore de Skills — NovaTech Assistant
+
+  FOUNDATION — 4 skills (base de tudo)
+
+  ID: F-01
+  Skill: typescript-conventions
+  Frase-ativação: "Crie código TypeScript seguindo os padrões do projeto"
+  Cria: Tech Lead
+  Consome: Dev Pleno, Dev Sênior · Copilot + Claude Code
+  Frequência: Muito alta
+  ────────────────────────────────────────
+  ID: F-02
+  Skill: error-handling
+  Frase-ativação: "Adicione tratamento de erro ao endpoint"
+  Cria: Tech Lead
+  Consome: Dev Pleno, Dev Sênior · Copilot + Claude Code
+  Frequência: Alta
+  ────────────────────────────────────────
+  ID: F-03
+  Skill: logging
+  Frase-ativação: "Adicione logs estruturados"
+  Cria: Tech Lead
+  Consome: Dev Pleno, Dev Sênior · Copilot + Claude Code
+  Frequência: Alta
+  ────────────────────────────────────────
+  ID: F-04
+  Skill: env-config
+  Frase-ativação: "Como ler variáveis de ambiente / configure o cliente Azure"
+  Cria: Tech Lead
+  Consome: Dev Pleno, Dev Sênior · Copilot + Claude Code
+  Frequência: Média
+
+  ---
+  DOMAIN — 5 skills (padrões por camada)
+
+  ID: D-01
+  Skill: azure-functions-endpoint
+  Frase-ativação: "Crie um endpoint Azure Functions"
+  Cria: Tech Lead + Dev Sênior
+  Consome: Dev Pleno, Dev Sênior · Copilot + Claude Code
+  Frequência: Alta
+  ────────────────────────────────────────
+  ID: D-02
+  Skill: rag-pipeline
+  Frase-ativação: "Implemente o fluxo RAG / monte o prompt com context budget"
+  Cria: Tech Lead + Dev Sênior
+  Consome: Dev Pleno, Dev Sênior, QA · Copilot + Claude Code
+  Frequência: Alta
+  ────────────────────────────────────────
+  ID: D-03
+  Skill: azure-ai-search-integration
+  Frase-ativação: "Busque chunks no Azure AI Search"
+  Cria: Dev Sênior
+  Consome: Dev Pleno · Copilot
+  Frequência: Média
+  ────────────────────────────────────────
+  ID: D-04
+  Skill: testing-patterns
+  Frase-ativação: "Escreva testes para este módulo"
+  Cria: Tech Lead + QA
+  Consome: Dev Pleno, Dev Sênior, QA · Copilot + Claude Code
+  Frequência: Muito alta
+  ────────────────────────────────────────
+  ID: D-05
+  Skill: react-components
+  Frase-ativação: "Crie um componente React para o painel web"
+  Cria: Dev Sênior
+  Consome: Dev Pleno · Copilot
+  Frequência: Média
+
+  ---
+  ARTIFACT — 5 skills (receitas de geração)
+
+  ID: A-01
+  Skill: create-rag-endpoint
+  Frase-ativação: "Crie um endpoint RAG / implemente o query endpoint"
+  Cria: Dev Sênior
+  Consome: Dev Pleno, Dev Sênior · Copilot + Claude Code
+  Frequência: Alta
+  ────────────────────────────────────────
+  ID: A-02
+  Skill: create-integration-test
+  Frase-ativação: "Escreva testes de integração para este endpoint"
+  Cria: QA + Dev Sênior
+  Consome: Dev Pleno, Dev Sênior, QA · Copilot + Claude Code
+  Frequência: Muito alta
+  ────────────────────────────────────────
+  ID: A-03
+  Skill: create-react-card
+  Frase-ativação: "Crie um card de resposta no painel web"
+  Cria: Dev Sênior
+  Consome: Dev Pleno · Copilot
+  Frequência: Média
+  ────────────────────────────────────────
+  ID: A-04
+  Skill: create-adr
+  Frase-ativação: "Crie um ADR para esta decisão"
+  Cria: Tech Lead
+  Consome: Tech Lead, Dev Sênior · Claude Code
+  Frequência: Baixa
+  ────────────────────────────────────────
+  ID: A-05
+  Skill: create-sdd-spec
+  Frase-ativação: "Escreva o requirements.md / converta o plan em tasks
+  atômicas"
+  Cria: PS (req) + TL (plan) + Dev (tasks)
+  Consome: Todos · Claude Code
+  Frequência: Alta
+
+  ---
+  Decisões-chave de design:
+
+  - F-01 TypeScript Conventions é a skill mais importante — toda skill de Domain
+  e Artifact a referencia; sem ela o Copilot gera any, default exports
+  misturados e sem tipos de retorno
+  - D-04 Testing Patterns foi elevada a Domain (e não Artifact) porque orienta
+  como qualquer camada é testada, não é receita de um artefato específico
+  - A-05 SDD Spec é a única skill com 3 criadores (Product Specialist, Tech Lead
+  e Dev) porque os 3 artefatos do ciclo SDD têm papéis distintos
+  - QA cria junto com Dev Sênior as skills A-02 e D-04 — os critérios de aceite
+  verificáveis são responsabilidade compartilhada
+
+✻ Cooked for 2m 20s
+
+❯ Para cada skill, defina: nome, descrição (frase-ativação que um agente        
+  reconheceria), quem cria (qual papel), quem consome (qual papel + quais       
+  agentes), e frequência de uso estimada.                                       
+
+● Detalhamento completo de cada skill, seguindo os campos solicitados:
+
+  ---
+  FOUNDATION
+
+  F-01 — typescript-conventions
+
+  ┌────────────────┬─────────────────────────────────────────────────────────┐
+  │     Campo      │                                                         │
+  ├────────────────┼─────────────────────────────────────────────────────────┤
+  │ Nome           │ typescript-conventions                                  │
+  ├────────────────┼─────────────────────────────────────────────────────────┤
+  │ Frase-ativação │ "Crie código TypeScript seguindo os padrões do projeto" │
+  │                │  / "Quais são as convenções de código deste projeto?"   │
+  ├────────────────┼─────────────────────────────────────────────────────────┤
+  │ Quem cria      │ Tech Lead (define) · Dev Sênior (revisa antes de        │
+  │                │ publicar)                                               │
+  ├────────────────┼─────────────────────────────────────────────────────────┤
+  │                │ Dev Pleno e Dev Sênior, diretamente via GitHub Copilot  │
+  │ Quem consome   │ e Claude Code — é a skill implícita em toda geração de  │
+  │                │ código                                                  │
+  ├────────────────┼─────────────────────────────────────────────────────────┤
+  │                │ Muito alta — referenciada por todas as skills de Domain │
+  │ Frequência     │  e Artifact; ativa sempre que qualquer arquivo .ts/.tsx │
+  │                │  é gerado                                               │
+  └────────────────┴─────────────────────────────────────────────────────────┘
+
+  O que ela cobre: strict: true, proibição de any, naming
+  (camelCase/PascalCase/UPPER_SNAKE), path aliases (@/services, @/shared), named
+  exports obrigatórios, tipos de retorno explícitos em funções públicas, Zod em
+  boundaries externos.
+
+  ---
+  F-02 — error-handling
+
+  ┌────────────────┬─────────────────────────────────────────────────────────┐
+  │     Campo      │                                                         │
+  ├────────────────┼─────────────────────────────────────────────────────────┤
+  │ Nome           │ error-handling                                          │
+  ├────────────────┼─────────────────────────────────────────────────────────┤
+  │ Frase-ativação │ "Adicione tratamento de erro ao endpoint" / "Como       │
+  │                │ tratar falhas de chamada Azure neste projeto?"          │
+  ├────────────────┼─────────────────────────────────────────────────────────┤
+  │ Quem cria      │ Tech Lead                                               │
+  ├────────────────┼─────────────────────────────────────────────────────────┤
+  │                │ Dev Pleno e Dev Sênior via GitHub Copilot; QA a lê para │
+  │ Quem consome   │  validar que os cenários de falha mapeados no Exercício │
+  │                │  1 estão cobertos                                       │
+  ├────────────────┼─────────────────────────────────────────────────────────┤
+  │ Frequência     │ Alta — toda função que chama Azure AI Search, Azure     │
+  │                │ OpenAI ou lê env precisa dela                           │
+  └────────────────┴─────────────────────────────────────────────────────────┘
+
+  O que ela cobre: Hierarquia de erros em src/shared/errors.ts (AppError → 
+  SearchError, CompletionError, ValidationError, ConfigError), retry com
+  exponential backoff (3 tentativas, 200 ms/400 ms/800 ms), proibição de expor
+  stack traces em respostas HTTP, padrão Result<T, E> para falhas previsíveis.
+
+  ---
+  F-03 — logging
+
+  ┌────────────────┬─────────────────────────────────────────────────────────┐
+  │     Campo      │                                                         │
+  ├────────────────┼─────────────────────────────────────────────────────────┤
+  │ Nome           │ logging                                                 │
+  ├────────────────┼─────────────────────────────────────────────────────────┤
+  │ Frase-ativação │ "Adicione logs estruturados" / "Como logar latência de  │
+  │                │ chamada ao Azure neste projeto?"                        │
+  ├────────────────┼─────────────────────────────────────────────────────────┤
+  │ Quem cria      │ Tech Lead                                               │
+  ├────────────────┼─────────────────────────────────────────────────────────┤
+  │                │ Dev Pleno e Dev Sênior via GitHub Copilot; Delivery     │
+  │ Quem consome   │ Manager a consulta para entender o que é monitorável em │
+  │                │  produção                                               │
+  ├────────────────┼─────────────────────────────────────────────────────────┤
+  │ Frequência     │ Alta — todo handler e service usa pino; gerada junto    │
+  │                │ com qualquer novo módulo                                │
+  └────────────────┴─────────────────────────────────────────────────────────┘
+
+  O que ela cobre: Logger instanciado em src/shared/logger.ts (pino, JSON),
+  campos obrigatórios (correlationId, timestamp, module, level), campos
+  proibidos (tokens, conteúdo de documentos, dados pessoais), log de latência em
+  chamadas externas ({duration_ms, status}), níveis por contexto.
+
+  ---
+  F-04 — env-config
+
+  ┌────────────────┬─────────────────────────────────────────────────────────┐
+  │     Campo      │                                                         │
+  ├────────────────┼─────────────────────────────────────────────────────────┤
+  │ Nome           │ env-config                                              │
+  ├────────────────┼─────────────────────────────────────────────────────────┤
+  │                │ "Como ler variáveis de ambiente neste projeto?" /       │
+  │ Frase-ativação │ "Configure o cliente Azure OpenAI seguindo o padrão do  │
+  │                │ projeto"                                                │
+  ├────────────────┼─────────────────────────────────────────────────────────┤
+  │ Quem cria      │ Tech Lead                                               │
+  ├────────────────┼─────────────────────────────────────────────────────────┤
+  │ Quem consome   │ Dev Pleno e Dev Sênior via GitHub Copilot; QA a lê para │
+  │                │  saber quais env vars precisam ser mockadas nos testes  │
+  ├────────────────┼─────────────────────────────────────────────────────────┤
+  │ Frequência     │ Média — consultada na criação de novos services e       │
+  │                │ clientes Azure; não muda entre tasks de um mesmo módulo │
+  └────────────────┴─────────────────────────────────────────────────────────┘
+
+  O que ela cobre: Toda configuração lida e validada em src/shared/config.ts
+  (Zod, fail-fast na inicialização), proibição de process.env fora de config.ts,
+  nomenclatura de vars (AZURE_OPENAI_ENDPOINT, AZURE_SEARCH_KEY), injeção via
+  objeto tipado em testes, .env.example sempre atualizado.
+
+  ---
+  DOMAIN
+
+  D-01 — azure-functions-endpoint
+
+  ┌────────────────┬─────────────────────────────────────────────────────────┐
+  │     Campo      │                                                         │
+  ├────────────────┼─────────────────────────────────────────────────────────┤
+  │ Nome           │ azure-functions-endpoint                                │
+  ├────────────────┼─────────────────────────────────────────────────────────┤
+  │ Frase-ativação │ "Crie um novo endpoint HTTP neste projeto" / "Como      │
+  │                │ estruturar um handler Azure Functions v4?"              │
+  ├────────────────┼─────────────────────────────────────────────────────────┤
+  │ Quem cria      │ Tech Lead + Dev Sênior                                  │
+  ├────────────────┼─────────────────────────────────────────────────────────┤
+  │ Quem consome   │ Dev Pleno e Dev Sênior via GitHub Copilot e Claude Code │
+  ├────────────────┼─────────────────────────────────────────────────────────┤
+  │                │ Alta — usada para query endpoint, feedback, health      │
+  │ Frequência     │ check e qualquer endpoint futuro; cada nova pasta em    │
+  │                │ src/functions/ a ativa                                  │
+  └────────────────┴─────────────────────────────────────────────────────────┘
+
+  O que ela cobre: Estrutura obrigatória de pasta (handler.ts, validator.ts,
+  response-builder.ts), API do Azure Functions v4 (app.http(), não v3), handler
+  fino que só orquestra, schema Zod exportado do validator (reutilizável nos
+  testes), retorno sempre tipado. Referencia F-01, F-02, F-03.
+
+  ---
+  D-02 — rag-pipeline
+
+  ┌────────────────┬─────────────────────────────────────────────────────────┐
+  │     Campo      │                                                         │
+  ├────────────────┼─────────────────────────────────────────────────────────┤
+  │ Nome           │ rag-pipeline                                            │
+  ├────────────────┼─────────────────────────────────────────────────────────┤
+  │ Frase-ativação │ "Implemente o fluxo RAG" / "Como montar o prompt        │
+  │                │ respeitando o context budget?"                          │
+  ├────────────────┼─────────────────────────────────────────────────────────┤
+  │ Quem cria      │ Tech Lead + Dev Sênior                                  │
+  ├────────────────┼─────────────────────────────────────────────────────────┤
+  │                │ Dev Pleno e Dev Sênior via GitHub Copilot e Claude      │
+  │ Quem consome   │ Code; QA a consulta para entender o fluxo ao escrever   │
+  │                │ testes de integração                                    │
+  ├────────────────┼─────────────────────────────────────────────────────────┤
+  │ Frequência     │ Alta — core do produto; todo teste de integração e o    │
+  │                │ query endpoint dependem dela                            │
+  └────────────────┴─────────────────────────────────────────────────────────┘
+
+  O que ela cobre: Context budget (system ~4 K + chunks ~8 K + pergunta +
+  histórico ≤3 turnos — ADR-0002), montagem em src/services/prompt-builder.ts,
+  metadado de vigência por chunk (version_date, is_superseded — ADR-0003),
+  instrução de prioridade de versão mais recente, retorno obrigatório com
+  source_document.
+
+  ---
+  D-03 — azure-ai-search-integration
+
+  ┌────────────────┬─────────────────────────────────────────────────────────┐
+  │     Campo      │                                                         │
+  ├────────────────┼─────────────────────────────────────────────────────────┤
+  │ Nome           │ azure-ai-search-integration                             │
+  ├────────────────┼─────────────────────────────────────────────────────────┤
+  │ Frase-ativação │ "Busque chunks no Azure AI Search" / "Como integrar com │
+  │                │  o índice de busca vetorial?"                           │
+  ├────────────────┼─────────────────────────────────────────────────────────┤
+  │ Quem cria      │ Dev Sênior                                              │
+  ├────────────────┼─────────────────────────────────────────────────────────┤
+  │ Quem consome   │ Dev Pleno via GitHub Copilot                            │
+  ├────────────────┼─────────────────────────────────────────────────────────┤
+  │ Frequência     │ Média — definida uma vez, consultada ao implementar     │
+  │                │ query endpoint e indexer do pipeline de ingestão        │
+  └────────────────┴─────────────────────────────────────────────────────────┘
+
+  O que ela cobre: Interface SearchService em src/services/search.ts (facilita
+  mock), busca semântica com top: 5 e filtro is_superseded: false, campos
+  obrigatórios no resultado (content, source_document, version_date, score),
+  retry via F-02, mock com msw em testes (nunca apontar para índice real).
+
+  ---
+  D-04 — testing-patterns
+
+  ┌────────────────┬─────────────────────────────────────────────────────────┐
+  │     Campo      │                                                         │
+  ├────────────────┼─────────────────────────────────────────────────────────┤
+  │ Nome           │ testing-patterns                                        │
+  ├────────────────┼─────────────────────────────────────────────────────────┤
+  │ Frase-ativação │ "Escreva testes para este módulo" / "Como testar um     │
+  │                │ endpoint/service neste projeto?"                        │
+  ├────────────────┼─────────────────────────────────────────────────────────┤
+  │ Quem cria      │ Tech Lead + QA                                          │
+  ├────────────────┼─────────────────────────────────────────────────────────┤
+  │                │ Dev Pleno e Dev Sênior via GitHub Copilot e Claude      │
+  │ Quem consome   │ Code; QA a usa para revisar se os testes entregues      │
+  │                │ cobrem os critérios de aceite                           │
+  ├────────────────┼─────────────────────────────────────────────────────────┤
+  │ Frequência     │ Muito alta — toda task de implementação gera testes; é  │
+  │                │ a skill mais consultada depois de F-01                  │
+  └────────────────┴─────────────────────────────────────────────────────────┘
+
+  O que ela cobre: Framework Vitest, três camadas (unit sem IO / integration com
+  msw / e2e com cautela), fixtures compartilhados em tests/fixtures/,
+  nomenclatura describe/it padronizada ("deve X quando Y"), critérios
+  verificáveis (output exato ou comportamento específico — nunca "funcionar
+  corretamente").
+
+  ---
+  D-05 — react-components
+
+  ┌────────────────┬─────────────────────────────────────────────────────────┐
+  │     Campo      │                                                         │
+  ├────────────────┼─────────────────────────────────────────────────────────┤
+  │ Nome           │ react-components                                        │
+  ├────────────────┼─────────────────────────────────────────────────────────┤
+  │ Frase-ativação │ "Crie um componente React para o painel web" / "Como    │
+  │                │ organizar componentes no dashboard NovaTech?"           │
+  ├────────────────┼─────────────────────────────────────────────────────────┤
+  │ Quem cria      │ Dev Sênior                                              │
+  ├────────────────┼─────────────────────────────────────────────────────────┤
+  │ Quem consome   │ Dev Pleno via GitHub Copilot; Product Specialist a lê   │
+  │                │ para revisar aderência de UX ao que foi especificado    │
+  ├────────────────┼─────────────────────────────────────────────────────────┤
+  │ Frequência     │ Média — ativa durante o desenvolvimento do painel web;  │
+  │                │ pouco usada nas outras camadas                          │
+  └────────────────┴─────────────────────────────────────────────────────────┘
+
+  O que ela cobre: Localização (src/web/src/components/<Nome>/index.tsx +
+  .test.tsx), componentes funcionais com props explicitamente tipadas, separação
+  display vs. container, React Query para dados (sem Redux), estados de loading
+  e erro visíveis. Referencia F-01.
+
+  ---
+  ARTIFACT
+
+  A-01 — create-rag-endpoint
+
+  ┌────────────────┬─────────────────────────────────────────────────────────┐
+  │     Campo      │                                                         │
+  ├────────────────┼─────────────────────────────────────────────────────────┤
+  │ Nome           │ create-rag-endpoint                                     │
+  ├────────────────┼─────────────────────────────────────────────────────────┤
+  │ Frase-ativação │ "Crie um endpoint RAG completo" / "Implemente o query   │
+  │                │ endpoint seguindo o padrão do projeto"                  │
+  ├────────────────┼─────────────────────────────────────────────────────────┤
+  │ Quem cria      │ Dev Sênior                                              │
+  ├────────────────┼─────────────────────────────────────────────────────────┤
+  │ Quem consome   │ Dev Pleno via GitHub Copilot e Claude Code (é a skill   │
+  │                │ mais diretamente ativada em codificação)                │
+  ├────────────────┼─────────────────────────────────────────────────────────┤
+  │ Frequência     │ Alta — query endpoint é o core; variações futuras (ex:  │
+  │                │ endpoint de sugestão) usam a mesma receita              │
+  └────────────────┴─────────────────────────────────────────────────────────┘
+
+  Receita em 5 passos: (1) criar pasta src/functions/<nome>/ com os três
+  arquivos; (2) definir schemas Zod de input/output; (3) orquestrar em
+  handler.ts: validar → buscar → montar prompt → completar → retornar; (4)
+  aplicar context budget (D-02); (5) criar teste de integração com msw.
+  Referencia F-01, F-02, F-03, D-01, D-02, D-03.
+
+  ---
+  A-02 — create-integration-test
+
+  ┌────────────────┬─────────────────────────────────────────────────────────┐
+  │     Campo      │                                                         │
+  ├────────────────┼─────────────────────────────────────────────────────────┤
+  │ Nome           │ create-integration-test                                 │
+  ├────────────────┼─────────────────────────────────────────────────────────┤
+  │                │ "Escreva os testes de integração para este endpoint" /  │
+  │ Frase-ativação │ "Crie testes que cobram os critérios de aceite desta    │
+  │                │ task"                                                   │
+  ├────────────────┼─────────────────────────────────────────────────────────┤
+  │ Quem cria      │ QA + Dev Sênior                                         │
+  ├────────────────┼─────────────────────────────────────────────────────────┤
+  │ Quem consome   │ Dev Pleno via GitHub Copilot e Claude Code; QA valida   │
+  │                │ se os testes entregues cobrem o que foi especificado    │
+  ├────────────────┼─────────────────────────────────────────────────────────┤
+  │ Frequência     │ Muito alta — toda task de implementação exige testes de │
+  │                │  integração; é a skill de Artifact mais usada           │
+  └────────────────┴─────────────────────────────────────────────────────────┘
+
+  Receita em 5 passos: (1) mapear critérios de aceite do tasks.md; (2) criar
+  tests/integration/<nome>.test.ts; (3) importar fixtures de tests/fixtures/
+  (sem dados inline); (4) configurar handlers msw para Azure AI Search e Azure
+  OpenAI; (5) um it() por critério, com asserção de status HTTP, estrutura do
+  body e emissão do log de latência. Referencia F-01, D-04.
+
+  ---
+  A-03 — create-react-card
+
+  ┌────────────────┬─────────────────────────────────────────────────────────┐
+  │     Campo      │                                                         │
+  ├────────────────┼─────────────────────────────────────────────────────────┤
+  │ Nome           │ create-react-card                                       │
+  ├────────────────┼─────────────────────────────────────────────────────────┤
+  │ Frase-ativação │ "Crie um card de resposta no painel web" / "Implemente  │
+  │                │ o componente de exibição de resposta do assistente"     │
+  ├────────────────┼─────────────────────────────────────────────────────────┤
+  │ Quem cria      │ Dev Sênior                                              │
+  ├────────────────┼─────────────────────────────────────────────────────────┤
+  │ Quem consome   │ Dev Pleno via GitHub Copilot; Product Specialist revisa │
+  │                │  o resultado antes de marcar a task como aceita         │
+  ├────────────────┼─────────────────────────────────────────────────────────┤
+  │ Frequência     │ Média — o painel web tem número finito de componentes;  │
+  │                │ cada card é criado uma vez                              │
+  └────────────────┴─────────────────────────────────────────────────────────┘
+
+  Receita em 4 passos: (1) criar src/web/src/components/<NomeCard>/index.tsx e
+  .test.tsx; (2) definir interface de props (ResponseCardProps); (3) implementar
+  com display de answer, source_document e timestamp, mais estados de loading e
+  erro; (4) testar com React Testing Library verificando texto visível e estado
+  de erro. Referencia F-01, D-05.
+
+  ---
+  A-04 — create-adr
+
+  ┌────────────────┬─────────────────────────────────────────────────────────┐
+  │     Campo      │                                                         │
+  ├────────────────┼─────────────────────────────────────────────────────────┤
+  │ Nome           │ create-adr                                              │
+  ├────────────────┼─────────────────────────────────────────────────────────┤
+  │ Frase-ativação │ "Documente esta decisão arquitetural" / "Crie um ADR    │
+  │                │ para a escolha de X"                                    │
+  ├────────────────┼─────────────────────────────────────────────────────────┤
+  │ Quem cria      │ Tech Lead                                               │
+  ├────────────────┼─────────────────────────────────────────────────────────┤
+  │                │ Tech Lead e Dev Sênior via Claude Code; Delivery        │
+  │ Quem consome   │ Manager e Product Specialist leem o resultado para      │
+  │                │ comunicar decisões ao cliente                           │
+  ├────────────────┼─────────────────────────────────────────────────────────┤
+  │ Frequência     │ Baixa — ADRs são criados pontualmente em decisões de    │
+  │                │ alto impacto; o projeto já tem 4 do cenário 1           │
+  └────────────────┴─────────────────────────────────────────────────────────┘
+
+  Receita em 3 passos: (1) nomear docs/adr/NNNN-titulo.md (próximo número); (2)
+  preencher as 4 seções obrigatórias: Contexto (por que a decisão foi
+  necessária), Decisão (em uma frase), Consequências (incluindo trade-offs
+  negativos), Alternativas Consideradas (o que foi descartado e por quê); (3)
+  referenciar o ADR no AGENTS.md.
+
+  ---
+  A-05 — create-sdd-spec
+
+  ┌────────────────┬─────────────────────────────────────────────────────────┐
+  │     Campo      │                                                         │
+  ├────────────────┼─────────────────────────────────────────────────────────┤
+  │ Nome           │ create-sdd-spec                                         │
+  ├────────────────┼─────────────────────────────────────────────────────────┤
+  │                │ "Escreva o requirements.md para esta feature" /         │
+  │ Frase-ativação │ "Converta o plan em tasks atômicas" / "Gere o tasks.md  │
+  │                │ a partir deste plan.md"                                 │
+  ├────────────────┼─────────────────────────────────────────────────────────┤
+  │                │ Product Specialist (requirements.md) · Tech Lead        │
+  │ Quem cria      │ (plan.md) · Dev (tasks.md) — três criadores distintos   │
+  │                │ por artefato                                            │
+  ├────────────────┼─────────────────────────────────────────────────────────┤
+  │                │ Todos os papéis — cada um no seu momento do ciclo;      │
+  │ Quem consome   │ Claude Code e Claude chat são os agentes ativos em cada │
+  │                │  etapa                                                  │
+  ├────────────────┼─────────────────────────────────────────────────────────┤
+  │ Frequência     │ Alta — um ciclo completo para cada um dos 5 módulos     │
+  │                │ (query, feedback, ingestão, bot, painel)                │
+  └────────────────┴─────────────────────────────────────────────────────────┘
+
+  Receita por artefato:
+  - requirements.md: user stories ("Como [papel], quero [ação] para [valor]"),
+  critérios de aceite verificáveis, restrições de negócio (context budget,
+  documentos contraditórios)
+  - plan.md: Approach numerado (fluxo técnico passo a passo), Technical
+  Decisions, Dependencies (o que precisa estar pronto antes), referências a ADRs
+  - tasks.md: tasks atômicas com ID, descrição, critérios de aceite
+  (verificáveis), dependências (IDs), estimativa (P/M/G)
+
+  ---
+  Consolidado rápido
+
+  Muito alta:  F-01, D-04, A-02   ← ativas em toda geração de código e toda task
+  Alta:        F-02, F-03, D-01, D-02, A-01, A-05  ← ativas por endpoint e por
+  módulo SDD
+  Média:       F-04, D-03, D-05, A-03  ← ativas em camadas específicas
+  Baixa:       A-04  ← pontual, em decisões arquiteturais
+
+  Implicação prática: as três skills de "muito alta" (TypeScript conventions,
+  Testing patterns, Integration test) são as que mais valem ter ricas em
+  exemplos DO/DON'T — são as que o Copilot vai consultar dezenas de vezes e onde
+  anti-padrões mal documentados causam mais retrabalho.
+
+✻ Worked for 1m 20s

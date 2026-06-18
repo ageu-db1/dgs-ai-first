@@ -1,0 +1,10 @@
+{
+  "chunk_id": "SLA-2024-D",
+  "source_document": "SLA-2024-tabela-sla-clientes.md",
+  "document_version": "2024.1",
+  "document_date": "2024-01-02",
+  "section": "3 - Definição de incidente crítico",
+  "vigencia": "ativa",
+  "content": "Um incidente é crítico quando: carga com valor acima de R$ 100.000 com status desconhecido há mais de 6h; carga perigosa com irregularidade; mais de 5 chamados do mesmo cliente em 24h sobre o mesmo problema; qualquer risco à segurança de pessoas.",
+  "keywords": ["incidente crítico", "R$ 100.000", "carga perigosa", "risco", "status desconhecido"]
+}

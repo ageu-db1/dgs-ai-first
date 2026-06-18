@@ -1,0 +1,10 @@
+{
+  "chunk_id": "POL-001-B",
+  "source_document": "POL-001-politica-devolucao.md",
+  "document_version": "3.1",
+  "document_date": "2024-01-15",
+  "section": "3.2 - Exceções ao prazo geral",
+  "vigencia": "ativa",
+  "content": "As seguintes categorias de carga NÃO são elegíveis para devolução pelo processo padrão: Cargas perigosas classificadas nas classes 1 a 6 da ANTT (Agência Nacional de Transportes Terrestres), conforme Resolução ANTT nº 5.947/2021. Inclui: explosivos (classe 1), gases (classe 2), líquidos inflamáveis (classe 3), sólidos inflamáveis (classe 4), oxidantes e peróxidos (classe 5), substâncias tóxicas e infectantes (classe 6). Para essas categorias, o cliente deve entrar em contato com o setor de Gestão de Riscos (ramal 4500) para tratamento individual.",
+  "keywords": ["carga perigosa", "exceção", "ANTT", "Gestão de Riscos", "ramal 4500", "não elegível"]
+}

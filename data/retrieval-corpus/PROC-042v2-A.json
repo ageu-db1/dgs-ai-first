@@ -1,0 +1,11 @@
+{
+  "chunk_id": "PROC-042v2-A",
+  "source_document": "PROC-042-v2-frete-especial-revisado.md",
+  "document_version": "2.0",
+  "document_date": "2023-11-10",
+  "section": "2 - Fórmula atualizada",
+  "vigencia": "ativa",
+  "vigencia_aviso": "Versão mais recente. Aplicar para chamados a partir de 01/12/2023.",
+  "content": "Frete especial para cargas acima de 500kg (versão revisada, novembro/2023). Valor do frete = Valor base × Multiplicador regional × Fator de peso. Fator de peso: 1.0 (500-1.000kg), 1.15 (1.001-3.000kg), 1.4 (acima de 3.000kg).",
+  "keywords": ["frete especial", "fórmula", "fator de peso", "500kg", "multiplicador", "v2", "revisado"]
+}

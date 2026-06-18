@@ -1,0 +1,11 @@
+{
+  "chunk_id": "PROC-042-A",
+  "source_document": "PROC-042-frete-especial-v1.md",
+  "document_version": "1.0",
+  "document_date": "2023-03-03",
+  "section": "2 - Fórmula de cálculo",
+  "vigencia": "indefinida",
+  "vigencia_aviso": "Coexiste com PROC-042-v2. Sem marcação formal de obsolescência.",
+  "content": "Frete especial para cargas acima de 500kg. Valor do frete = Valor base × Multiplicador regional × Fator de peso. Fator de peso: 1.0 (500-1.000kg), 1.2 (1.001-3.000kg), 1.5 (acima de 3.000kg).",
+  "keywords": ["frete especial", "fórmula", "fator de peso", "500kg", "multiplicador"]
+}

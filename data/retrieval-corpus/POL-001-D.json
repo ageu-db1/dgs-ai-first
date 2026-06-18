@@ -1,0 +1,10 @@
+{
+  "chunk_id": "POL-001-D",
+  "source_document": "POL-001-politica-devolucao.md",
+  "document_version": "3.1",
+  "document_date": "2024-01-15",
+  "section": "3.5 - Custos de devolução",
+  "vigencia": "ativa",
+  "content": "Defeito ou erro da NovaTech (carga errada, avaria em trânsito): devolução sem custo para o cliente. Desistência do cliente (carga correta, sem defeito): o custo do frete reverso é do cliente, calculado com os mesmos multiplicadores do frete original. Prazo expirado (solicitação após 7 dias úteis): não elegível para devolução padrão — encaminhar ao Comercial.",
+  "keywords": ["custo", "frete reverso", "avaria", "reembolso", "prazo expirado"]
+}
